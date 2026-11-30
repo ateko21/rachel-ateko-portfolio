@@ -63,7 +63,7 @@ body {
     position: absolute;
     top: 40px;
     left: 30px;
-    z-index: 2;
+    z-index: 4;
 }
 
 /* MASCOT HAIRSTYLE */
@@ -118,6 +118,53 @@ body {
     border-bottom: 3px solid var(--brown);
     border-radius: 0 0 50% 50%;
 }
+
+
+/* MASCOT EYEBROWS */
+
+.eyebrows {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    width: 60px;
+
+    display: flex;
+    justify-content: space-between;
+}
+
+.eyebrows span {
+    width: 13px;
+    height: 3px;
+    background-color: var(--brown);
+    border-radius: 50%;
+}
+
+.eyebrows span:last-child {
+    transform: rotate(10deg);
+}
+
+/* MASCOT ROSY CHEEKS */
+
+.cheeks {
+    position: absolute;
+    top: 77px;
+    left: 16px;
+    width: 88px;
+
+    display: flex;
+    justify-content: space-between;
+}
+
+.cheeks span {
+    width: 15px;
+    height: 8px;
+    background-color: rgba(185, 120, 92, 0.35);
+    border-radius: 50%;
+}
+
+
+
+
 
 
 
