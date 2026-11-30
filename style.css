@@ -22,6 +22,27 @@ body {
     border-radius: 50%;
 }
 
+/* MASCOT NECK */
+
+.mascot-neck {
+    position: absolute;
+
+    top: 145px;
+    left: 75px;
+
+    width: 30px;
+    height: 35px;
+
+    background-color: #E8BFA5;
+    border-radius: 8px;
+
+    z-index: 1;
+}
+
+
+
+
+
 
 /* MASCOT POSITIONING */
 
