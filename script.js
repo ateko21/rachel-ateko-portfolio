@@ -3,258 +3,272 @@
    RACHEL'S PERSONALITY ASSISTANT
 ===================================== */
 
-// FIND WEBSITE ELEMENTS
+document.addEventListener("DOMContentLoaded", function () {
 
-const mascot = document.getElementById("mainMascot");
-const speechBubble = document.getElementById("speechBubble");
-const nextButton = document.getElementById("nextMessageButton");
+    // FIND WEBSITE ELEMENTS
 
-const mouth = document.getElementById("mascot-mouth");
-const leftBrow = document.getElementById("left-brow");
-const rightBrow = document.getElementById("right-brow");
+    const mascot = document.getElementById("mainMascot");
+    const speechBubble = document.getElementById("speechBubble");
+    const nextButton = document.getElementById("nextMessageButton");
+
+    const mouth = document.getElementById("mascot-mouth");
+    const leftBrow = document.getElementById("left-brow");
+    const rightBrow = document.getElementById("right-brow");
 
 
-/* =====================================
-   RACHEL'S FACIAL EXPRESSIONS
-===================================== */
+    // CHECK THAT OUR ELEMENTS EXIST
 
-const expressions = {
+    if (!mascot || !speechBubble || !nextButton ||
+        !mouth || !leftBrow || !rightBrow) {
 
-    smile: {
-        mouth: "M140 130 Q150 141 160 130",
-        fill: "none",
-        left: "M128 86 Q137 81 144 86",
-        right: "M156 86 Q165 81 173 86"
-    },
+        console.error("Rachel's assistant could not find all its HTML elements.");
+        return;
 
-    happy: {
-        mouth: "M136 128 Q150 151 164 128",
-        fill: "none",
-        left: "M128 85 Q137 80 144 85",
-        right: "M156 85 Q165 80 173 85"
-    },
-
-    surprised: {
-        mouth: "M150 128 C140 128 140 146 150 146 C160 146 160 128 150 128Z",
-        fill: "#8E4B47",
-        left: "M128 79 Q137 72 144 79",
-        right: "M156 79 Q165 72 173 79"
-    },
-
-    thinking: {
-        mouth: "M140 138 Q150 133 160 138",
-        fill: "none",
-        left: "M128 86 Q137 81 144 86",
-        right: "M156 81 Q165 77 173 84"
-    },
-
-    curious: {
-        mouth: "M142 132 Q150 140 159 135",
-        fill: "none",
-        left: "M128 81 Q137 77 144 83",
-        right: "M156 86 Q165 81 173 86"
     }
 
-};
+
+    /* =====================================
+       RACHEL'S EXPRESSIONS
+    ===================================== */
+
+    const expressions = {
+
+        smile: {
+            mouth: "M140 130 Q150 141 160 130",
+            fill: "none",
+            left: "M128 86 Q137 81 144 86",
+            right: "M156 86 Q165 81 173 86"
+        },
+
+        happy: {
+            mouth: "M136 128 Q150 151 164 128",
+            fill: "none",
+            left: "M128 85 Q137 80 144 85",
+            right: "M156 85 Q165 80 173 85"
+        },
+
+        surprised: {
+            mouth: "M150 128 C140 128 140 146 150 146 C160 146 160 128 150 128Z",
+            fill: "#8E4B47",
+            left: "M128 79 Q137 72 144 79",
+            right: "M156 79 Q165 72 173 79"
+        },
+
+        thinking: {
+            mouth: "M140 138 Q150 133 160 138",
+            fill: "none",
+            left: "M128 86 Q137 81 144 86",
+            right: "M156 81 Q165 77 173 84"
+        },
+
+        curious: {
+            mouth: "M142 132 Q150 140 159 135",
+            fill: "none",
+            left: "M128 81 Q137 77 144 83",
+            right: "M156 86 Q165 81 173 86"
+        }
+
+    };
 
 
-/* =====================================
-   CHANGE HER EXPRESSION
-===================================== */
+    /* =====================================
+       CHANGE FACIAL EXPRESSIONS
+    ===================================== */
 
-function setExpression(name) {
+    function setExpression(name) {
 
-    const face = expressions[name];
+        const face = expressions[name];
 
-    if (!face) return;
+        if (!face) return;
 
-    mouth.setAttribute("d", face.mouth);
-    mouth.setAttribute("fill", face.fill);
+        mouth.setAttribute("d", face.mouth);
+        mouth.setAttribute("fill", face.fill);
 
-    leftBrow.setAttribute("d", face.left);
-    rightBrow.setAttribute("d", face.right);
+        leftBrow.setAttribute("d", face.left);
+        rightBrow.setAttribute("d", face.right);
 
-}
-
-
-/* =====================================
-   RACHEL'S CONVERSATION
-===================================== */
-
-const messages = [
-
-    {
-        text: "Hello there! Lovely to meet you.",
-        face: "smile"
-    },
-
-    {
-        text: "Welcome to my little corner of the internet!",
-        face: "happy"
-    },
-
-    {
-        text: "Ooh, go on. Have a look around!",
-        face: "surprised"
-    },
-
-    {
-        text: "I love a little creativity and a good idea.",
-        face: "happy"
-    },
-
-    {
-        text: "Hmm... which section shall we explore first?",
-        face: "thinking"
-    },
-
-    {
-        text: "Don't be shy. Come on in!",
-        face: "smile"
-    },
-
-    {
-        text: "There's always something new to discover!",
-        face: "happy"
-    },
-
-    {
-        text: "Curiosity has brought you to the right place!",
-        face: "curious"
-    },
-
-    {
-        text: "A little creativity goes a long way.",
-        face: "happy"
-    },
-
-    {
-        text: "Take your time. There's plenty to explore.",
-        face: "smile"
-    },
-
-    {
-        text: "Oh, I have so many ideas!",
-        face: "surprised"
-    },
-
-    {
-        text: "Let's make something lovely together.",
-        face: "happy"
     }
 
-];
 
-let messageIndex = 0;
+    /* =====================================
+       RACHEL'S CONVERSATION
+    ===================================== */
 
-let mouthInterval = null;
-let mouthTimeout = null;
-let messageInterval = null;
+    const messages = [
+
+        {
+            text: "Hello there! Lovely to meet you!",
+            face: "smile"
+        },
+
+        {
+            text: "Welcome to my little corner of the internet!",
+            face: "happy"
+        },
+
+        {
+            text: "Ooh, go on. Have a look around!",
+            face: "surprised"
+        },
+
+        {
+            text: "I love a little creativity and a good idea.",
+            face: "happy"
+        },
+
+        {
+            text: "Hmm... which section shall we explore first?",
+            face: "thinking"
+        },
+
+        {
+            text: "Don't be shy. Come on in!",
+            face: "smile"
+        },
+
+        {
+            text: "There's always something new to discover!",
+            face: "happy"
+        },
+
+        {
+            text: "Curiosity has brought you to the right place!",
+            face: "curious"
+        },
+
+        {
+            text: "A little creativity goes a long way.",
+            face: "happy"
+        },
+
+        {
+            text: "Take your time. There's plenty to explore.",
+            face: "smile"
+        },
+
+        {
+            text: "Oh, I have so many ideas!",
+            face: "surprised"
+        },
+
+        {
+            text: "Let's make something lovely together.",
+            face: "happy"
+        }
+
+    ];
 
 
-/* =====================================
-   ANIMATE HER MOUTH
-===================================== */
+    let messageIndex = 0;
 
-function animateMouth() {
+    let mouthInterval = null;
+    let mouthTimeout = null;
 
-    // Stop any previous mouth animation
-    window.clearInterval(mouthInterval);
-    window.clearTimeout(mouthTimeout);
 
-    const closedMouth = mouth.getAttribute("d");
-    const closedFill = mouth.getAttribute("fill");
+    /* =====================================
+       MAKE RACHEL'S MOUTH MOVE
+    ===================================== */
 
-    let isOpen = false;
+    function animateMouth() {
 
-    // Open and close her mouth repeatedly
-    mouthInterval = window.setInterval(function () {
+        // Stop previous mouth movement
+        window.clearInterval(mouthInterval);
+        window.clearTimeout(mouthTimeout);
 
-        isOpen = !isOpen;
+        // Remember her current mouth shape
+        const closedMouth = mouth.getAttribute("d");
+        const closedFill = mouth.getAttribute("fill");
 
-        if (isOpen) {
+        let isOpen = false;
 
-            mouth.setAttribute(
-                "d",
-                "M140 130 C140 146 160 146 160 130 Q150 136 140 130Z"
-            );
+        // Tell CSS Rachel is speaking
+        mascot.classList.add("is-speaking");
 
-            mouth.setAttribute("fill", "#8E4B47");
+        // Open and close her mouth
+        mouthInterval = window.setInterval(function () {
 
-        } else {
+            isOpen = !isOpen;
+
+            if (isOpen) {
+
+                mouth.setAttribute(
+                    "d",
+                    "M140 130 C140 146 160 146 160 130 Q150 136 140 130Z"
+                );
+
+                mouth.setAttribute("fill", "#8E4B47");
+
+            } else {
+
+                mouth.setAttribute("d", closedMouth);
+                mouth.setAttribute("fill", closedFill || "none");
+
+            }
+
+        }, 140);
+
+
+        // Stop the mouth after speaking
+        mouthTimeout = window.setTimeout(function () {
+
+            window.clearInterval(mouthInterval);
+
+            mascot.classList.remove("is-speaking");
 
             mouth.setAttribute("d", closedMouth);
             mouth.setAttribute("fill", closedFill || "none");
 
-        }
+        }, 1800);
 
-    }, 140);
-
-    // Stop talking after 1.8 seconds
-    mouthTimeout = window.setTimeout(function () {
-
-        window.clearInterval(mouthInterval);
-
-        mouth.setAttribute("d", closedMouth);
-        mouth.setAttribute("fill", closedFill || "none");
-
-    }, 1800);
-
-}
+    }
 
 
-/* =====================================
-   MAKE RACHEL SPEAK
-===================================== */
+    /* =====================================
+       MAKE RACHEL SPEAK
+    ===================================== */
 
-function speakNextMessage() {
+    function speakNextMessage() {
 
-    const message = messages[messageIndex];
+        const message = messages[messageIndex];
 
-    // Display her words
-    speechBubble.textContent = message.text;
+        // Put her words in the speech bubble
+        speechBubble.textContent = message.text;
 
-    // Change her expression
-    setExpression(message.face);
+        // Change her facial expression
+        setExpression(message.face);
 
-    // Move her mouth
-    animateMouth();
+        // Animate her mouth
+        animateMouth();
 
-    // Prepare the next message
-    messageIndex = (messageIndex + 1) % messages.length;
+        // Prepare the next message
+        messageIndex = (messageIndex + 1) % messages.length;
 
-}
+    }
 
 
-/* =====================================
-   START EVERYTHING
-===================================== */
+    /* =====================================
+       START RACHEL'S CONVERSATION
+    ===================================== */
 
-if (mascot && speechBubble && nextButton &&
-    mouth && leftBrow && rightBrow) {
-
-    // Show her first message
+    // Display her first message
     speakNextMessage();
 
-    // Automatically change messages
-    messageInterval = window.setInterval(
-        speakNextMessage,
-        5000
-    );
+    // Automatically change messages every 5 seconds
+    window.setInterval(function () {
 
-    // Make the button work
-    nextButton.addEventListener("click", function (event) {
+        speakNextMessage();
 
-        event.preventDefault();
+    }, 5000);
+
+
+    // Make the button respond to visitors
+    nextButton.addEventListener("click", function () {
 
         speakNextMessage();
 
     });
 
-} else {
 
-    console.error(
-        "Rachel's assistant could not find all the required HTML elements. Check the element IDs."
-    );
+    console.log("Rachel's assistant is ready!");
 
-}
+});
