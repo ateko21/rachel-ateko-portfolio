@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Explore Rachel's World</title>
+
+    <link rel="stylesheet" href="explore.css">
+</head>
+
+<body>
+
+    <main class="explore-page">
+
+        <!-- PAGE INTRODUCTION -->
+
+        <header class="page-header">
+
+            <a href="index.html" class="back-link">
+                ← Back to my little corner
+            </a>
+
+            <p class="eyebrow">A LITTLE MORE TO EXPLORE</p>
+
+            <h1>Where shall we go next?</h1>
+
+            <p class="page-intro">
+                A few more little corners of my world,
+                waiting for you to discover.
+            </p>
+
+        </header>
+
+
+        <!-- DESTINATION CARDS -->
+
+        <section class="destination-section">
+
+            <a
+                href="https://rootnest4cke.blogspot.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="destination-card blog-card"
+            >
+
+                <div class="card-icon">🌿</div>
+
+                <p class="card-label">CREATIVITY & IDEAS</p>
+
+                <h2>Root Nest</h2>
+
+                <p>
+                    A little space for thoughts, inspiration,
+                    creativity and everything in between.
+                </p>
+
+                <span class="card-link">
+                    Explore the blog →
+                </span>
+
+            </a>
+
+
+            <a
+                href="https://heron-nvlnyp.my.canva.site/graduation-invitation"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="destination-card graduation-card"
+            >
+
+                <div class="card-icon">🎓</div>
+
+                <p class="card-label">A SPECIAL MILESTONE</p>
+
+                <h2>Graduation Invitation</h2>
+
+                <p>
+                    A little invitation to celebrate a chapter
+                    worth remembering.
+                </p>
+
+                <span class="card-link">
+                    View the invitation →
+                </span>
+
+            </a>
+
+        </section>
+
+
+        <!-- RACHEL'S LITTLE ASSISTANT -->
+
+        <section class="assistant-section">
+
+            <div class="assistant-speech" id="assistantSpeech">
+                Oh, hello again! I've got a few places to show you. ✨
+            </div>
+
+            <div class="assistant-character" id="assistantCharacter">
+
+                <img
+                    src="rachel-mascot.svg"
+                    alt="Rachel's little character assistant"
+                    class="assistant-image"
+                >
+
+            </div>
+
+            <div class="assistant-controls">
+
+                <button
+                    type="button"
+                    id="assistantButton"
+                    class="assistant-button"
+                >
+                    Say something! 💬
+                </button>
+
+            </div>
+
+            <p class="assistant-caption">
+                Your little guide around Rachel's world.
+            </p>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="page-footer">
+
+            <p>Thank you for stopping by. ♡</p>
+
+            <a href="index.html">Return home</a>
+
+        </footer>
+
+    </main>
+
+    <script src="explore.js"></script>
+
+</body>
+</html>
