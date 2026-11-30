@@ -13,3 +13,13 @@ body {
     color: var(--brown);
     font-family: Arial, sans-serif;
 }
+/* MASCOT FACE */
+
+.mascot-face {
+    width: 120px;
+    height: 120px;
+    background-color: #E8BFA5;
+    border-radius: 50%;
+}
+
+
