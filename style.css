@@ -1,5 +1,7 @@
 
-/* RACHEL'S WEBSITE COLOUR THEME */
+/* =================================
+   RACHEL'S WEBSITE COLOUR THEME
+================================= */
 
 :root {
     --cream: #F8F3EA;
@@ -10,7 +12,9 @@
     --white: #FFFFFF;
 }
 
-/* MAIN WEBSITE */
+/* =================================
+   MAIN WEBSITE
+================================= */
 
 body {
     background-color: var(--cream);
@@ -18,7 +22,9 @@ body {
     font-family: Arial, sans-serif;
 }
 
-/* MASCOT POSITIONING */
+/* =================================
+   MASCOT CONTAINER
+================================= */
 
 .mascot-container {
     position: relative;
@@ -33,7 +39,9 @@ body {
     height: 330px;
 }
 
-/* SPEECH BUBBLE */
+/* =================================
+   SPEECH BUBBLE
+================================= */
 
 .speech-bubble {
     position: absolute;
@@ -45,30 +53,18 @@ body {
 
     background-color: var(--white);
     color: var(--brown);
+
     padding: 12px 18px;
     border-radius: 18px;
+
     text-align: center;
     width: max-content;
     max-width: 220px;
 }
 
-/* MASCOT FACE */
-
-.mascot-face {
-    position: absolute;
-    top: 40px;
-    left: 30px;
-
-    width: 120px;
-    height: 120px;
-
-    background-color: #E8BFA5;
-    border-radius: 50%;
-
-    z-index: 2;
-}
-
-/* MASCOT HAIRSTYLE */
+/* =================================
+   MASCOT HAIR
+================================= */
 
 .mascot-hair {
     position: absolute;
@@ -84,43 +80,25 @@ body {
     z-index: 3;
 }
 
-/* MASCOT EYES */
+/* =================================
+   MASCOT FACE
+================================= */
 
-.eyes {
+.mascot-face {
     position: absolute;
-    top: 46px;
+    top: 40px;
     left: 30px;
-    width: 60px;
 
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
+    width: 120px;
+    height: 120px;
 
-.eyes span {
-    display: block;
-    width: 9px;
-    height: 12px;
-    background-color: var(--brown);
+    background-color: #E8BFA5;
     border-radius: 50%;
+
+    z-index: 4;
 }
 
-/* MASCOT MOUTH */
-
-.mouth {
-    position: absolute;
-    top: 82px;
-    left: 50%;
-    transform: translateX(-50%);
-
-    width: 24px;
-    height: 12px;
-
-    border-bottom: 3px solid var(--brown);
-    border-radius: 0 0 50% 50%;
-}
-
-/* MASCOT EYEBROWS */
+/* EYEBROWS */
 
 .eyebrows {
     position: absolute;
@@ -135,6 +113,7 @@ body {
 .eyebrows span {
     width: 13px;
     height: 3px;
+
     background-color: var(--brown);
     border-radius: 50%;
 }
@@ -143,7 +122,30 @@ body {
     transform: rotate(10deg);
 }
 
-/* MASCOT ROSY CHEEKS */
+/* EYES */
+
+.eyes {
+    position: absolute;
+    top: 46px;
+    left: 30px;
+    width: 60px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.eyes span {
+    display: block;
+
+    width: 9px;
+    height: 12px;
+
+    background-color: var(--brown);
+    border-radius: 50%;
+}
+
+/* CHEEKS */
 
 .cheeks {
     position: absolute;
@@ -158,11 +160,29 @@ body {
 .cheeks span {
     width: 15px;
     height: 8px;
+
     background-color: rgba(185, 120, 92, 0.35);
     border-radius: 50%;
 }
 
-/* MASCOT NECK */
+/* MOUTH */
+
+.mouth {
+    position: absolute;
+    top: 82px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 24px;
+    height: 12px;
+
+    border-bottom: 3px solid var(--brown);
+    border-radius: 0 0 50% 50%;
+}
+
+/* =================================
+   MASCOT NECK
+================================= */
 
 .mascot-neck {
     position: absolute;
@@ -179,7 +199,9 @@ body {
     z-index: 1;
 }
 
-/* MASCOT BODY AND OUTFIT */
+/* =================================
+   MASCOT BODY AND OUTFIT
+================================= */
 
 .mascot-body {
     position: absolute;
@@ -196,8 +218,9 @@ body {
     z-index: 2;
 }
 
-
-/* MASCOT ARMS */
+/* =================================
+   MASCOT ARMS
+================================= */
 
 .mascot-arm {
     position: absolute;
@@ -226,7 +249,7 @@ body {
     transform: rotate(-12deg);
 }
 
-/* MASCOT HANDS */
+/* HANDS */
 
 .mascot-hand {
     display: block;
@@ -242,52 +265,9 @@ body {
     border-radius: 50%;
 }
 
-
-/* MASCOT LEGS */
-
-.mascot-leg {
-    position: absolute;
-
-    top: 230px;
-
-    width: 24px;
-    height: 75px;
-
-    background-color: var(--beige);
-    border-radius: 12px;
-
-    z-index: 1;
-}
-
-/* LEFT LEG */
-
-.mascot-leg-left {
-    left: 63px;
-}
-
-/* RIGHT LEG */
-
-.mascot-leg-right {
-    left: 93px;
-}
-
-/* MASCOT SHOES */
-
-.mascot-shoe {
-    display: block;
-
-    position: absolute;
-    bottom: -7px;
-    left: -6px;
-
-    width: 36px;
-    height: 18px;
-
-    background-color: var(--brown);
-    border-radius: 12px 12px 8px 8px;
-}
-
-/* MASCOT LEGS */
+/* =================================
+   MASCOT LEGS
+================================= */
 
 .mascot-leg {
     position: absolute;
@@ -314,7 +294,9 @@ body {
     left: 93px;
 }
 
-/* MASCOT SHOES */
+/* =================================
+   MASCOT SHOES
+================================= */
 
 .mascot-shoe {
     display: block;
@@ -329,27 +311,3 @@ body {
     background-color: var(--brown);
     border-radius: 12px 12px 8px 8px;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
