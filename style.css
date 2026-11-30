@@ -57,6 +57,39 @@ body {
     max-width: 220px;
 }
 
+/* POSITION THE MASCOT'S FACE */
+
+.mascot-face {
+    position: absolute;
+    top: 40px;
+    left: 30px;
+    z-index: 2;
+}
+
+/* MASCOT HAIRSTYLE */
+
+.mascot-hair {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+
+    width: 130px;
+    height: 55px;
+
+    background-color: var(--brown);
+    border-radius: 70px 70px 30px 30px;
+
+    z-index: 3;
+}
+
+
+
+
+
+
+
+
+
 
 
 
