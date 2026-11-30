@@ -1,7 +1,7 @@
 
-/* =================================
-   RACHEL'S COLOUR THEME
-================================= */
+/* =========================================
+   1. RACHEL'S WEBSITE COLOUR THEME
+========================================= */
 
 :root {
     --cream: #F8F3EA;
@@ -13,9 +13,9 @@
 }
 
 
-/* =================================
-   MAIN WEBSITE
-================================= */
+/* =========================================
+   2. MAIN WEBSITE
+========================================= */
 
 * {
     box-sizing: border-box;
@@ -55,9 +55,9 @@ h1 {
 }
 
 
-/* =================================
-   MASCOT CONTAINER
-================================= */
+/* =========================================
+   3. MASCOT CONTAINER
+========================================= */
 
 .mascot-container {
     position: relative;
@@ -73,8 +73,6 @@ h1 {
     height: auto;
 }
 
-/* SVG DRAWING */
-
 .mascot-art {
     display: block;
     width: 100%;
@@ -85,9 +83,9 @@ h1 {
 }
 
 
-/* =================================
-   SPEECH BUBBLE
-================================= */
+/* =========================================
+   4. SPEECH BUBBLE
+========================================= */
 
 .speech-bubble {
     position: absolute;
@@ -134,9 +132,9 @@ h1 {
 }
 
 
-/* =================================
-   GENTLE BODY MOVEMENT
-================================= */
+/* =========================================
+   5. GENTLE BODY MOVEMENT
+========================================= */
 
 @keyframes gentle-bob {
 
@@ -151,9 +149,9 @@ h1 {
 }
 
 
-/* =================================
-   WALKING LEGS
-================================= */
+/* =========================================
+   6. WALKING LEGS
+========================================= */
 
 #left-leg {
     transform-box: fill-box;
@@ -173,6 +171,7 @@ h1 {
     }
 
 }
+
 
 #right-leg {
     transform-box: fill-box;
@@ -194,9 +193,9 @@ h1 {
 }
 
 
-/* =================================
-   LEFT ARM MOVEMENT
-================================= */
+/* =========================================
+   7. LEFT ARM SWINGING
+========================================= */
 
 #left-arm {
     transform-box: fill-box;
@@ -218,21 +217,21 @@ h1 {
 }
 
 
-/* =================================
-   RIGHT ARM GREETING WAVE
-================================= */
+/* =========================================
+   8. RACHEL'S GREETING WAVE
+========================================= */
 
 #right-arm {
     transform-box: fill-box;
 
-    /* Pivot near the shoulder */
-    transform-origin: 5% 5%;
+    /* Pivot around the shoulder */
+    transform-origin: 50% 5%;
 
-    /* Wave once when the page loads */
-    animation: greeting-wave 2.8s ease-in-out 1 both;
+    /* Greet visitors once when the page loads */
+    animation: rachel-wave 2.8s ease-in-out 1 both;
 }
 
-@keyframes greeting-wave {
+@keyframes rachel-wave {
 
     /* Arm starts down */
     0%, 10% {
@@ -241,39 +240,39 @@ h1 {
 
     /* Raise the arm */
     20% {
-        transform: rotate(-110deg);
+        transform: rotate(-105deg);
     }
 
     /* First wave */
     30% {
-        transform: rotate(-95deg);
+        transform: rotate(-85deg);
     }
 
     40% {
-        transform: rotate(-120deg);
+        transform: rotate(-115deg);
     }
 
     /* Second wave */
     50% {
-        transform: rotate(-95deg);
+        transform: rotate(-85deg);
     }
 
     60% {
-        transform: rotate(-120deg);
+        transform: rotate(-115deg);
     }
 
     /* Third wave */
     70% {
-        transform: rotate(-95deg);
+        transform: rotate(-85deg);
     }
 
     80% {
-        transform: rotate(-120deg);
+        transform: rotate(-115deg);
     }
 
     /* Lower the arm */
     90% {
-        transform: rotate(-70deg);
+        transform: rotate(-55deg);
     }
 
     100% {
@@ -283,9 +282,9 @@ h1 {
 }
 
 
-/* =================================
-   BLINKING EYES
-================================= */
+/* =========================================
+   9. BLINKING EYES
+========================================= */
 
 #left-eye,
 #right-eye {
@@ -308,9 +307,9 @@ h1 {
 }
 
 
-/* =================================
-   TALKING MOUTH
-================================= */
+/* =========================================
+   10. TALKING MOUTH
+========================================= */
 
 #mascot-mouth {
     transform-box: fill-box;
@@ -334,9 +333,9 @@ h1 {
 }
 
 
-/* =================================
-   INTERACTION BUTTON
-================================= */
+/* =========================================
+   11. INTERACTION BUTTON
+========================================= */
 
 .next-message {
     border: none;
@@ -361,9 +360,9 @@ h1 {
 }
 
 
-/* =================================
-   ACCESSIBILITY
-================================= */
+/* =========================================
+   12. ACCESSIBILITY
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
 
