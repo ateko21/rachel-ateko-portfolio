@@ -83,6 +83,42 @@ body {
 }
 
 
+/* MASCOT EYES */
+
+.eyes {
+    position: absolute;
+    top: 46px;
+    left: 30px;
+    width: 60px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.eyes span {
+    display: block;
+    width: 9px;
+    height: 12px;
+    background-color: var(--brown);
+    border-radius: 50%;
+}
+
+/* MASCOT MOUTH */
+
+.mouth {
+    position: absolute;
+    top: 82px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 24px;
+    height: 12px;
+
+    border-bottom: 3px solid var(--brown);
+    border-radius: 0 0 50% 50%;
+}
+
 
 
 
