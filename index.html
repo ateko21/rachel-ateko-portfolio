@@ -5,13 +5,13 @@
 <head>
     <meta charset="UTF-8">
 
-    <!-- Helps the website fit different screen sizes -->
+    <!-- Makes the website fit different screen sizes -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Browser tab title -->
+    <!-- Website browser tab title -->
     <title>Rachel Ateko | My Little Corner</title>
 
-    <!-- Connects the CSS stylesheet -->
+    <!-- Connects our CSS file -->
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -34,63 +34,296 @@
                     Hello there! Lovely to meet you.
                 </div>
 
-                <!-- MAIN CHARACTER -->
+                <!-- MAIN ILLUSTRATED CHARACTER -->
                 <div class="mascot" id="mainMascot">
 
-                    <!-- HAIR -->
-                    <div class="mascot-hair"></div>
+                    <svg
+                        class="mascot-art"
+                        viewBox="0 0 260 460"
+                        xmlns="http://www.w3.org/2000/svg"
+                        role="img"
+                        aria-label="Elegant illustrated woman with long brown hair, a cream dress, beige coat and brown boots"
+                    >
 
-                    <!-- FACE -->
-                    <div class="mascot-face">
+                        <!-- GROUND SHADOW -->
+                        <ellipse
+                            cx="130" cy="445"
+                            rx="48" ry="7"
+                            fill="#352820"
+                            opacity="0.12"
+                        />
 
-                        <!-- EYEBROWS -->
-                        <div class="eyebrows">
-                            <span></span>
-                            <span></span>
-                        </div>
+                        <!-- LONG HAIR BEHIND BODY -->
+                        <path
+                            id="hair-back"
+                            d="M91 28
+                               C65 35 62 68 68 105
+                               C74 143 55 166 61 211
+                               C66 251 51 293 63 322
+                               C73 345 92 333 101 306
+                               L161 306
+                               C172 334 192 343 201 321
+                               C214 289 194 249 199 208
+                               C204 164 185 137 192 96
+                               C199 52 171 19 140 18
+                               C119 13 103 18 91 28Z"
+                            fill="#352820"
+                        />
+
+                        <!-- LEFT LEG -->
+                        <path
+                            id="left-leg"
+                            d="M108 278
+                               C104 307 105 348 106 390
+                               L124 390
+                               C128 346 128 308 130 278Z"
+                            fill="#E8BFA5"
+                        />
+
+                        <!-- RIGHT LEG -->
+                        <path
+                            id="right-leg"
+                            d="M130 278
+                               C132 310 133 350 137 390
+                               L155 390
+                               C155 344 152 306 150 278Z"
+                            fill="#E8BFA5"
+                        />
+
+                        <!-- LEFT BOOT -->
+                        <path
+                            id="left-boot"
+                            d="M105 381
+                               L125 381
+                               L129 411
+                               Q130 423 118 425
+                               L87 425
+                               Q82 422 89 414
+                               L103 397Z"
+                            fill="#352820"
+                        />
+
+                        <!-- RIGHT BOOT -->
+                        <path
+                            id="right-boot"
+                            d="M136 381
+                               L155 381
+                               L164 397
+                               L178 414
+                               Q184 423 176 425
+                               L145 425
+                               Q133 423 134 412Z"
+                            fill="#352820"
+                        />
+
+                        <!-- NECK -->
+                        <path
+                            id="mascot-neck"
+                            d="M116 104 L144 104
+                               L146 137 L130 150 L114 137Z"
+                            fill="#E8BFA5"
+                        />
+
+                        <!-- DRESS -->
+                        <path
+                            id="mascot-dress"
+                            d="M113 125
+                               Q130 116 147 125
+                               L161 269
+                               Q130 279 99 269Z"
+                            fill="#F8F3EA"
+                        />
+
+                        <!-- COAT BODY -->
+                        <path
+                            id="mascot-coat"
+                            d="M101 122
+                               C85 123 78 137 74 155
+                               L59 297
+                               Q57 317 77 322
+                               L109 176
+                               L117 303
+                               L143 303
+                               L151 176
+                               L183 322
+                               Q203 317 201 297
+                               L186 155
+                               C182 137 175 123 159 122
+                               L143 137
+                               Q130 146 117 137Z"
+                            fill="#D9C5AE"
+                        />
+
+                        <!-- LEFT COAT SLEEVE -->
+                        <path
+                            id="left-arm"
+                            d="M91 132
+                               Q77 137 72 161
+                               L58 213
+                               Q54 230 67 235
+                               Q79 239 84 221
+                               L107 158Z"
+                            fill="#C7AE91"
+                            stroke="#B59A7C"
+                            stroke-width="1"
+                        />
+
+                        <!-- RIGHT COAT SLEEVE -->
+                        <path
+                            id="right-arm"
+                            d="M169 132
+                               Q183 137 188 161
+                               L202 213
+                               Q206 230 193 235
+                               Q181 239 176 221
+                               L153 158Z"
+                            fill="#C7AE91"
+                            stroke="#B59A7C"
+                            stroke-width="1"
+                        />
+
+                        <!-- LEFT HAND -->
+                        <circle
+                            cx="66" cy="237" r="10"
+                            fill="#E8BFA5"
+                        />
+
+                        <!-- RIGHT HAND -->
+                        <circle
+                            cx="194" cy="237" r="10"
+                            fill="#E8BFA5"
+                        />
+
+                        <!-- LEFT COAT LAPEL -->
+                        <path
+                            d="M101 122 L130 156 L116 182 L102 140Z"
+                            fill="#F8F3EA"
+                        />
+
+                        <!-- RIGHT COAT LAPEL -->
+                        <path
+                            d="M159 122 L130 156 L144 182 L158 140Z"
+                            fill="#F8F3EA"
+                        />
+
+                        <!-- COAT BELT -->
+                        <path
+                            d="M103 245 Q130 253 157 245"
+                            stroke="#B9785C"
+                            stroke-width="4"
+                            fill="none"
+                            stroke-linecap="round"
+                        />
+
+                        <!-- COAT BUTTONS -->
+                        <circle cx="143" cy="207" r="3" fill="#786047"/>
+                        <circle cx="144" cy="222" r="3" fill="#786047"/>
+
+                        <!-- FACE -->
+                        <ellipse
+                            cx="130" cy="68"
+                            rx="34" ry="43"
+                            fill="#E8BFA5"
+                        />
+
+                        <!-- EARS -->
+                        <ellipse cx="96" cy="70" rx="6" ry="10" fill="#E8BFA5"/>
+                        <ellipse cx="164" cy="70" rx="6" ry="10" fill="#E8BFA5"/>
+
+                        <!-- LEFT EYEBROW -->
+                        <path
+                            d="M108 51 Q116 47 122 51"
+                            stroke="#352820"
+                            stroke-width="2.5"
+                            stroke-linecap="round"
+                            fill="none"
+                        />
+
+                        <!-- RIGHT EYEBROW -->
+                        <path
+                            d="M138 51 Q146 47 152 51"
+                            stroke="#352820"
+                            stroke-width="2.5"
+                            stroke-linecap="round"
+                            fill="none"
+                        />
 
                         <!-- EYES -->
-                        <div class="eyes">
-                            <span></span>
-                            <span></span>
-                        </div>
+                        <ellipse cx="116" cy="63" rx="3" ry="4" fill="#352820"/>
+                        <ellipse cx="144" cy="63" rx="3" ry="4" fill="#352820"/>
 
-                        <!-- CHEEKS -->
-                        <div class="cheeks">
-                            <span></span>
-                            <span></span>
-                        </div>
+                        <!-- EYE HIGHLIGHTS -->
+                        <circle cx="117" cy="62" r="1" fill="#FFFFFF"/>
+                        <circle cx="145" cy="62" r="1" fill="#FFFFFF"/>
 
-                        <!-- MOUTH -->
-                        <div class="mouth"></div>
+                        <!-- NOSE -->
+                        <path
+                            d="M129 67 Q126 76 131 77"
+                            stroke="#B9785C"
+                            stroke-width="1.5"
+                            fill="none"
+                            stroke-linecap="round"
+                        />
 
-                    </div>
+                        <!-- ROSY CHEEKS -->
+                        <ellipse
+                            cx="107" cy="79"
+                            rx="7" ry="3.5"
+                            fill="#B9785C"
+                            opacity="0.3"
+                        />
 
-                    <!-- NECK -->
-                    <div class="mascot-neck"></div>
+                        <ellipse
+                            cx="153" cy="79"
+                            rx="7" ry="3.5"
+                            fill="#B9785C"
+                            opacity="0.3"
+                        />
 
-                    <!-- LEFT ARM -->
-                    <div class="mascot-arm mascot-arm-left">
-                        <span class="mascot-hand"></span>
-                    </div>
+                        <!-- ANIMATED MOUTH -->
+                        <path
+                            id="mascot-mouth"
+                            d="M123 88 Q130 94 137 88"
+                            stroke="#8E4B47"
+                            stroke-width="2"
+                            fill="none"
+                            stroke-linecap="round"
+                        />
 
-                    <!-- RIGHT ARM -->
-                    <div class="mascot-arm mascot-arm-right">
-                        <span class="mascot-hand"></span>
-                    </div>
+                        <!-- FRONT HAIR AND FRINGE -->
+                        <path
+                            d="M96 57
+                               C87 37 99 17 121 15
+                               C146 9 164 26 164 49
+                               Q151 37 139 37
+                               Q127 54 113 46
+                               Q104 42 96 57Z"
+                            fill="#352820"
+                        />
 
-                    <!-- LEFT LEG -->
-                    <div class="mascot-leg mascot-leg-left">
-                        <span class="mascot-shoe"></span>
-                    </div>
+                        <!-- LEFT FLOWING HAIR -->
+                        <path
+                            d="M99 37
+                               Q82 65 90 103
+                               Q95 130 82 158
+                               Q78 168 83 179
+                               Q103 160 105 130
+                               L107 58Z"
+                            fill="#352820"
+                        />
 
-                    <!-- RIGHT LEG -->
-                    <div class="mascot-leg mascot-leg-right">
-                        <span class="mascot-shoe"></span>
-                    </div>
+                        <!-- RIGHT FLOWING HAIR -->
+                        <path
+                            d="M159 37
+                               Q179 65 170 103
+                               Q165 130 179 158
+                               Q183 168 178 179
+                               Q158 160 155 130
+                               L153 58Z"
+                            fill="#352820"
+                        />
 
-                    <!-- BODY -->
-                    <div class="mascot-body"></div>
+                    </svg>
 
                 </div>
                 <!-- END OF MAIN CHARACTER -->
@@ -102,7 +335,7 @@
 
     </main>
 
-    <!-- CONNECTS JAVASCRIPT -->
+    <!-- CONNECTS OUR JAVASCRIPT FILE -->
     <script src="script.js"></script>
 
 </body>
