@@ -1,0 +1,404 @@
+<svg
+                        class="mascot-art"
+                        viewBox="0 0 300 520"
+                        xmlns="http://www.w3.org/2000/svg"
+                        role="img"
+                        aria-label="Illustration of Rachel wearing a coat, dress and boots"
+                    >
+
+                        <!-- GROUND SHADOW -->
+
+                        <ellipse
+                            cx="150"
+                            cy="497"
+                            rx="48"
+                            ry="7"
+                            fill="#352820"
+                            opacity="0.12"
+                        />
+
+
+                        <!-- BACK OF LONG HAIR -->
+
+                        <path
+                            id="hair-back"
+                            d="M111 57
+                            C83 51 75 83 82 128
+                            C88 169 75 207 76 252
+                            C76 290 84 316 101 314
+                            C117 311 119 282 119 250
+                            L128 157 L172 157
+                            L181 250
+                            C181 282 183 311 199 314
+                            C216 316 224 290 224 252
+                            C225 207 212 169 218 128
+                            C225 83 217 51 189 57
+                            C165 32 135 32 111 57Z"
+                            fill="#352820"
+                        />
+
+
+                        <!-- LEFT LEG -->
+
+                        <g id="left-leg">
+
+                            <path
+                                d="M127 327
+                                C121 366 122 405 122 451
+                                L143 451
+                                C146 408 145 367 146 327Z"
+                                fill="#E8BFA5"
+                            />
+
+                            <!-- LEFT BOOT -->
+
+                            <path
+                                d="M123 441
+                                L143 441
+                                L145 470
+                                Q150 483 137 485
+                                L104 485
+                                Q99 481 107 472
+                                L120 458Z"
+                                fill="#352820"
+                            />
+
+                        </g>
+
+
+                        <!-- RIGHT LEG -->
+
+                        <g id="right-leg">
+
+                            <path
+                                d="M153 327
+                                C155 367 154 408 157 451
+                                L178 451
+                                C178 405 179 366 173 327Z"
+                                fill="#E8BFA5"
+                            />
+
+                            <!-- RIGHT BOOT -->
+
+                            <path
+                                d="M157 441
+                                L178 441
+                                L183 458
+                                L196 472
+                                Q204 481 197 485
+                                L164 485
+                                Q151 483 155 470Z"
+                                fill="#352820"
+                            />
+
+                        </g>
+
+
+                        <!-- LONG COAT -->
+
+                        <path
+                            d="M113 173
+                            C95 176 87 192 84 214
+                            L69 352
+                            Q150 371 231 352
+                            L216 214
+                            C213 192 205 176 187 173
+                            L171 187
+                            L150 218
+                            L129 187Z"
+                            fill="#D9C5AE"
+                        />
+
+
+                        <!-- DRESS -->
+
+                        <path
+                            d="M137 192
+                            Q150 184 163 192
+                            L184 349
+                            Q150 360 116 349Z"
+                            fill="#F8F3EA"
+                        />
+
+
+                        <!-- COAT BELT -->
+
+                        <path
+                            d="M107 278 Q150 290 193 278"
+                            stroke="#B9785C"
+                            stroke-width="4"
+                            fill="none"
+                            stroke-linecap="round"
+                        />
+
+                        <rect
+                            x="144"
+                            y="278"
+                            width="12"
+                            height="9"
+                            rx="2"
+                            fill="none"
+                            stroke="#B9785C"
+                            stroke-width="2"
+                        />
+
+
+                        <!-- LEFT ARM -->
+
+                        <g id="left-arm">
+
+                            <path
+                                d="M109 184
+                                Q94 188 88 211
+                                L72 275
+                                Q68 292 82 298
+                                Q96 300 99 281
+                                L122 207Z"
+                                fill="#C7AE91"
+                            />
+
+                            <circle
+                                cx="83"
+                                cy="301"
+                                r="10"
+                                fill="#E8BFA5"
+                            />
+
+                        </g>
+
+
+                        <!-- RIGHT ARM -->
+
+                        <g id="right-arm">
+
+                            <path
+                                d="M191 184
+                                Q206 188 212 211
+                                L228 275
+                                Q232 292 218 298
+                                Q204 300 201 281
+                                L178 207Z"
+                                fill="#C7AE91"
+                            />
+
+                            <circle
+                                cx="217"
+                                cy="301"
+                                r="10"
+                                fill="#E8BFA5"
+                            />
+
+                        </g>
+
+
+                        <!-- LEFT COAT COLLAR -->
+
+                        <path
+                            d="M109 176
+                            L150 215
+                            L130 248
+                            L105 190Z"
+                            fill="#F8F3EA"
+                        />
+
+
+                        <!-- RIGHT COAT COLLAR -->
+
+                        <path
+                            d="M191 176
+                            L150 215
+                            L170 248
+                            L195 190Z"
+                            fill="#F8F3EA"
+                        />
+
+
+                        <!-- NECK -->
+
+                        <path
+                            d="M134 143
+                            L166 143
+                            L167 184
+                            L150 198
+                            L133 184Z"
+                            fill="#E8BFA5"
+                        />
+
+
+                        <!-- FACE -->
+
+                        <ellipse
+                            cx="150"
+                            cy="105"
+                            rx="38"
+                            ry="48"
+                            fill="#E8BFA5"
+                        />
+
+
+                        <!-- EARS -->
+
+                        <ellipse
+                            cx="112"
+                            cy="108"
+                            rx="6"
+                            ry="10"
+                            fill="#E8BFA5"
+                        />
+
+                        <ellipse
+                            cx="188"
+                            cy="108"
+                            rx="6"
+                            ry="10"
+                            fill="#E8BFA5"
+                        />
+
+
+                        <!-- LEFT EYEBROW -->
+
+                        <path
+                            id="left-brow"
+                            d="M128 86 Q137 81 144 86"
+                            stroke="#352820"
+                            stroke-width="2.5"
+                            stroke-linecap="round"
+                            fill="none"
+                        />
+
+
+                        <!-- RIGHT EYEBROW -->
+
+                        <path
+                            id="right-brow"
+                            d="M156 86 Q165 81 173 86"
+                            stroke="#352820"
+                            stroke-width="2.5"
+                            stroke-linecap="round"
+                            fill="none"
+                        />
+
+
+                        <!-- LEFT EYE -->
+
+                        <ellipse
+                            id="left-eye"
+                            cx="137"
+                            cy="99"
+                            rx="3.5"
+                            ry="5"
+                            fill="#352820"
+                        />
+
+
+                        <!-- RIGHT EYE -->
+
+                        <ellipse
+                            id="right-eye"
+                            cx="163"
+                            cy="99"
+                            rx="3.5"
+                            ry="5"
+                            fill="#352820"
+                        />
+
+
+                        <!-- EYE HIGHLIGHTS -->
+
+                        <circle
+                            cx="138"
+                            cy="97"
+                            r="1.2"
+                            fill="#FFFFFF"
+                        />
+
+                        <circle
+                            cx="164"
+                            cy="97"
+                            r="1.2"
+                            fill="#FFFFFF"
+                        />
+
+
+                        <!-- NOSE -->
+
+                        <path
+                            d="M149 104 Q146 115 151 116"
+                            stroke="#B9785C"
+                            stroke-width="1.5"
+                            fill="none"
+                            stroke-linecap="round"
+                        />
+
+
+                        <!-- ROSY CHEEKS -->
+
+                        <ellipse
+                            cx="126"
+                            cy="119"
+                            rx="8"
+                            ry="4"
+                            fill="#B9785C"
+                            opacity="0.3"
+                        />
+
+                        <ellipse
+                            cx="174"
+                            cy="119"
+                            rx="8"
+                            ry="4"
+                            fill="#B9785C"
+                            opacity="0.3"
+                        />
+
+
+                        <!-- MOUTH -->
+
+                        <path
+                            id="mascot-mouth"
+                            d="M140 130 Q150 141 160 130"
+                            stroke="#8E4B47"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            fill="none"
+                        />
+
+
+                        <!-- FRONT HAIR -->
+
+                        <path
+                            id="front-hair"
+                            d="M112 101
+                            C102 63 122 45 151 43
+                            C182 41 199 63 188 103
+                            Q178 78 161 79
+                            Q144 101 128 85
+                            Q119 80 112 101Z"
+                            fill="#352820"
+                        />
+
+
+                        <!-- LEFT SIDE HAIR -->
+
+                        <path
+                            d="M115 74
+                            Q96 96 105 142
+                            Q111 167 98 195
+                            Q117 182 122 155
+                            L128 91Z"
+                            fill="#352820"
+                        />
+
+
+                        <!-- RIGHT SIDE HAIR -->
+
+                        <path
+                            d="M185 74
+                            Q204 96 195 142
+                            Q189 167 202 195
+                            Q183 182 178 155
+                            L172 91Z"
+                            fill="#352820"
+                        />
+
+                    </svg>
