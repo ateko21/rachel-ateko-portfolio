@@ -12,6 +12,7 @@
     --white: #FFFFFF;
 }
 
+
 /* =================================
    MAIN WEBSITE
 ================================= */
@@ -53,6 +54,7 @@ h1 {
     color: #76675B;
 }
 
+
 /* =================================
    MASCOT CONTAINER
 ================================= */
@@ -81,6 +83,7 @@ h1 {
 
     animation: gentle-bob 3s ease-in-out infinite;
 }
+
 
 /* =================================
    SPEECH BUBBLE
@@ -112,8 +115,6 @@ h1 {
     font-family: Arial, sans-serif;
 }
 
-/* SPEECH BUBBLE LITTLE TAIL */
-
 .speech-bubble::after {
     content: "";
     position: absolute;
@@ -132,11 +133,13 @@ h1 {
     transform: translateX(-50%) rotate(45deg);
 }
 
+
 /* =================================
-   CHARACTER WALKING MOVEMENT
+   GENTLE BODY MOVEMENT
 ================================= */
 
 @keyframes gentle-bob {
+
     0%, 100% {
         transform: translateY(0);
     }
@@ -144,9 +147,13 @@ h1 {
     50% {
         transform: translateY(-5px);
     }
+
 }
 
-/* LEFT LEG */
+
+/* =================================
+   WALKING LEGS
+================================= */
 
 #left-leg {
     transform-box: fill-box;
@@ -156,6 +163,7 @@ h1 {
 }
 
 @keyframes left-step {
+
     0%, 100% {
         transform: rotate(-9deg);
     }
@@ -163,9 +171,8 @@ h1 {
     50% {
         transform: rotate(9deg);
     }
-}
 
-/* RIGHT LEG */
+}
 
 #right-leg {
     transform-box: fill-box;
@@ -175,6 +182,7 @@ h1 {
 }
 
 @keyframes right-step {
+
     0%, 100% {
         transform: rotate(9deg);
     }
@@ -182,10 +190,12 @@ h1 {
     50% {
         transform: rotate(-9deg);
     }
+
 }
 
+
 /* =================================
-   ARM MOVEMENT
+   LEFT ARM MOVEMENT
 ================================= */
 
 #left-arm {
@@ -195,32 +205,83 @@ h1 {
     animation: left-swing 1.3s ease-in-out infinite;
 }
 
+@keyframes left-swing {
+
+    0%, 100% {
+        transform: rotate(6deg);
+    }
+
+    50% {
+        transform: rotate(-6deg);
+    }
+
+}
+
+
+/* =================================
+   RIGHT ARM GREETING WAVE
+================================= */
+
 #right-arm {
     transform-box: fill-box;
-    transform-origin: 50% 10%;
 
-    animation: right-swing 1.3s ease-in-out infinite;
+    /* Pivot near the shoulder */
+    transform-origin: 5% 5%;
+
+    /* Wave once when the page loads */
+    animation: greeting-wave 2.8s ease-in-out 1 both;
 }
 
-@keyframes left-swing {
-    0%, 100% {
-        transform: rotate(6deg);
+@keyframes greeting-wave {
+
+    /* Arm starts down */
+    0%, 10% {
+        transform: rotate(0deg);
     }
 
+    /* Raise the arm */
+    20% {
+        transform: rotate(-110deg);
+    }
+
+    /* First wave */
+    30% {
+        transform: rotate(-95deg);
+    }
+
+    40% {
+        transform: rotate(-120deg);
+    }
+
+    /* Second wave */
     50% {
-        transform: rotate(-6deg);
-    }
-}
-
-@keyframes right-swing {
-    0%, 100% {
-        transform: rotate(-6deg);
+        transform: rotate(-95deg);
     }
 
-    50% {
-        transform: rotate(6deg);
+    60% {
+        transform: rotate(-120deg);
     }
+
+    /* Third wave */
+    70% {
+        transform: rotate(-95deg);
+    }
+
+    80% {
+        transform: rotate(-120deg);
+    }
+
+    /* Lower the arm */
+    90% {
+        transform: rotate(-70deg);
+    }
+
+    100% {
+        transform: rotate(0deg);
+    }
+
 }
+
 
 /* =================================
    BLINKING EYES
@@ -235,6 +296,7 @@ h1 {
 }
 
 @keyframes blinking {
+
     0%, 45%, 49%, 100% {
         transform: scaleY(1);
     }
@@ -242,7 +304,9 @@ h1 {
     46%, 48% {
         transform: scaleY(0.12);
     }
+
 }
+
 
 /* =================================
    TALKING MOUTH
@@ -258,6 +322,7 @@ h1 {
 }
 
 @keyframes talking {
+
     from {
         transform: scaleY(0.5);
     }
@@ -265,7 +330,9 @@ h1 {
     to {
         transform: scaleY(1.8);
     }
+
 }
+
 
 /* =================================
    INTERACTION BUTTON
@@ -293,6 +360,7 @@ h1 {
     transform: translateY(-2px);
 }
 
+
 /* =================================
    ACCESSIBILITY
 ================================= */
@@ -309,4 +377,5 @@ h1 {
     .mascot.is-speaking #mascot-mouth {
         animation: none;
     }
+
 }
