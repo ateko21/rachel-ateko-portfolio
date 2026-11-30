@@ -172,7 +172,6 @@ h1 {
 
 }
 
-
 #right-leg {
     transform-box: fill-box;
     transform-origin: 50% 5%;
@@ -218,32 +217,26 @@ h1 {
 
 
 /* =========================================
-   8. RACHEL'S GREETING WAVE
+   8. RIGHT ARM GREETING WAVE
 ========================================= */
 
 #right-arm {
     transform-box: fill-box;
-
-    /* Pivot around the shoulder */
     transform-origin: 50% 5%;
 
-    /* Greet visitors once when the page loads */
     animation: rachel-wave 2.8s ease-in-out 1 both;
 }
 
 @keyframes rachel-wave {
 
-    /* Arm starts down */
     0%, 10% {
         transform: rotate(0deg);
     }
 
-    /* Raise the arm */
     20% {
         transform: rotate(-105deg);
     }
 
-    /* First wave */
     30% {
         transform: rotate(-85deg);
     }
@@ -252,7 +245,6 @@ h1 {
         transform: rotate(-115deg);
     }
 
-    /* Second wave */
     50% {
         transform: rotate(-85deg);
     }
@@ -261,7 +253,6 @@ h1 {
         transform: rotate(-115deg);
     }
 
-    /* Third wave */
     70% {
         transform: rotate(-85deg);
     }
@@ -270,7 +261,6 @@ h1 {
         transform: rotate(-115deg);
     }
 
-    /* Lower the arm */
     90% {
         transform: rotate(-55deg);
     }
@@ -334,7 +324,21 @@ h1 {
 
 
 /* =========================================
-   11. INTERACTION BUTTON
+   11. CHARACTER BUTTON CONTAINER
+========================================= */
+
+.character-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px auto;
+}
+
+
+/* =========================================
+   12. SPEECH BUTTON
 ========================================= */
 
 .next-message {
@@ -361,7 +365,147 @@ h1 {
 
 
 /* =========================================
-   12. ACCESSIBILITY
+   13. DANCE BUTTON
+========================================= */
+
+.dance-button {
+    border: 1px solid var(--terracotta);
+    border-radius: 30px;
+
+    background-color: var(--terracotta);
+    color: var(--white);
+
+    padding: 13px 23px;
+
+    cursor: pointer;
+
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.dance-button:hover {
+    background-color: var(--brown);
+    transform: translateY(-3px);
+}
+
+.next-message:focus-visible,
+.dance-button:focus-visible {
+    outline: 3px solid var(--olive);
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   14. RACHEL'S DANCE MOVEMENTS
+========================================= */
+
+/* WHOLE BODY */
+
+.mascot.is-dancing .mascot-art {
+    animation: dance-bounce 0.65s ease-in-out infinite;
+}
+
+@keyframes dance-bounce {
+
+    0%, 100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+
+    25% {
+        transform: translateY(-10px) rotate(3deg);
+    }
+
+    50% {
+        transform: translateY(0) rotate(-3deg);
+    }
+
+    75% {
+        transform: translateY(-7px) rotate(3deg);
+    }
+
+}
+
+
+/* LEFT LEG */
+
+.mascot.is-dancing #left-leg {
+    animation: dance-left-leg 0.65s ease-in-out infinite;
+}
+
+@keyframes dance-left-leg {
+
+    0%, 100% {
+        transform: rotate(-12deg);
+    }
+
+    50% {
+        transform: rotate(12deg);
+    }
+
+}
+
+
+/* RIGHT LEG */
+
+.mascot.is-dancing #right-leg {
+    animation: dance-right-leg 0.65s ease-in-out infinite;
+}
+
+@keyframes dance-right-leg {
+
+    0%, 100% {
+        transform: rotate(12deg);
+    }
+
+    50% {
+        transform: rotate(-12deg);
+    }
+
+}
+
+
+/* LEFT ARM */
+
+.mascot.is-dancing #left-arm {
+    animation: dance-left-arm 0.65s ease-in-out infinite;
+}
+
+@keyframes dance-left-arm {
+
+    0%, 100% {
+        transform: rotate(-15deg);
+    }
+
+    50% {
+        transform: rotate(20deg);
+    }
+
+}
+
+
+/* RIGHT ARM */
+
+.mascot.is-dancing #right-arm {
+    animation: dance-right-arm 0.65s ease-in-out infinite;
+}
+
+@keyframes dance-right-arm {
+
+    0%, 100% {
+        transform: rotate(15deg);
+    }
+
+    50% {
+        transform: rotate(-20deg);
+    }
+
+}
+
+
+/* =========================================
+   15. ACCESSIBILITY
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
@@ -373,8 +517,13 @@ h1 {
     #right-arm,
     #left-eye,
     #right-eye,
-    .mascot.is-speaking #mascot-mouth {
-        animation: none;
+    .mascot.is-speaking #mascot-mouth,
+    .mascot.is-dancing .mascot-art,
+    .mascot.is-dancing #left-leg,
+    .mascot.is-dancing #right-leg,
+    .mascot.is-dancing #left-arm,
+    .mascot.is-dancing #right-arm {
+        animation: none !important;
     }
 
 }
