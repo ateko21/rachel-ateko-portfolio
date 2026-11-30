@@ -45,6 +45,7 @@ body {
   padding: 60px 20px 40px;
   overflow: hidden;
   position: relative;
+
   background:
     radial-gradient(circle at top left, #F5D9D8 0%, transparent 35%),
     radial-gradient(circle at bottom right, #EBD5C5 0%, transparent 35%),
@@ -75,7 +76,7 @@ h1 {
 }
 
 /* =====================================
-   3. RACHEL'S SPEECH BUBBLE
+   3. SPEECH BUBBLE
 ===================================== */
 
 .speech-bubble {
@@ -119,7 +120,7 @@ h1 {
 }
 
 /* =====================================
-   4. RACHEL'S CHARACTER
+   4. CHARACTER POSITION AND SIZE
 ===================================== */
 
 .mascot-container {
@@ -135,6 +136,7 @@ h1 {
 }
 
 .mascot-art {
+  display: block;
   width: 100%;
   height: auto;
   overflow: visible;
@@ -153,10 +155,8 @@ h1 {
 }
 
 /* =====================================
-   5. CHARACTER EXPRESSIONS
+   5. EYES AND FACIAL EXPRESSIONS
 ===================================== */
-
-/* Rachel blinks */
 
 #left-eye,
 #right-eye {
@@ -175,22 +175,40 @@ h1 {
   }
 }
 
-/* Rachel talks */
+/* =====================================
+   6. MOUTH MOVEMENT
+===================================== */
+
+/*
+   Keep the original SVG mouth shape.
+   Only make a very small vertical movement.
+*/
 
 #mascot-mouth {
-  transition: all 0.12s ease;
+  transform-box: fill-box;
+  transform-origin: center center;
+  transition: transform 0.14s ease, fill 0.14s ease;
 }
 
 .mascot.is-speaking #mascot-mouth {
+  transform: scaleY(1.18);
   fill: #A84F58;
 }
 
-/* Rachel waves */
+/* =====================================
+   7. ARM MOVEMENTS
+===================================== */
 
 #right-arm {
   transform-box: fill-box;
   transform-origin: top center;
   animation: rachel-wave 2.8s ease-in-out infinite;
+}
+
+#left-arm {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: left-swing 1.3s ease-in-out infinite;
 }
 
 @keyframes rachel-wave {
@@ -211,26 +229,32 @@ h1 {
   }
 }
 
+@keyframes left-swing {
+  0%, 100% {
+    transform: rotate(-5deg);
+  }
+
+  50% {
+    transform: rotate(8deg);
+  }
+}
+
 /* =====================================
-   6. RACHEL'S WALKING MOVEMENT
+   8. LEG MOVEMENTS
 ===================================== */
 
-#left-leg {
+#left-leg,
+#right-leg {
   transform-box: fill-box;
   transform-origin: top center;
+}
+
+#left-leg {
   animation: left-step 1.3s ease-in-out infinite;
 }
 
 #right-leg {
-  transform-box: fill-box;
-  transform-origin: top center;
   animation: right-step 1.3s ease-in-out infinite;
-}
-
-#left-arm {
-  transform-box: fill-box;
-  transform-origin: top center;
-  animation: left-swing 1.3s ease-in-out infinite;
 }
 
 @keyframes left-step {
@@ -253,18 +277,8 @@ h1 {
   }
 }
 
-@keyframes left-swing {
-  0%, 100% {
-    transform: rotate(-5deg);
-  }
-
-  50% {
-    transform: rotate(8deg);
-  }
-}
-
 /* =====================================
-   7. LET'S DANCE!
+   9. DANCE ANIMATION
 ===================================== */
 
 .mascot.is-dancing .mascot-art {
@@ -338,7 +352,7 @@ h1 {
 }
 
 /* =====================================
-   8. BUTTONS
+   10. CHARACTER BUTTONS
 ===================================== */
 
 .character-controls {
@@ -389,7 +403,7 @@ h1 {
 }
 
 /* =====================================
-   9. SMALL SCREEN ADJUSTMENTS
+   11. MOBILE RESPONSIVENESS
 ===================================== */
 
 @media (max-width: 600px) {
@@ -422,7 +436,7 @@ h1 {
 }
 
 /* =====================================
-   10. RESPECT REDUCED MOTION SETTINGS
+   12. ACCESSIBILITY
 ===================================== */
 
 @media (prefers-reduced-motion: reduce) {
