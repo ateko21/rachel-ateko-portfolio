@@ -1,34 +1,42 @@
 
-/* =====================================
-   RACHEL'S PERSONALITY ASSISTANT
-===================================== */
+/* =========================================
+   1. RACHEL'S PERSONALITY ASSISTANT
+========================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // FIND WEBSITE ELEMENTS
+    /* =====================================
+       FIND WEBSITE ELEMENTS
+    ===================================== */
 
     const mascot = document.getElementById("mainMascot");
     const speechBubble = document.getElementById("speechBubble");
-    const nextButton = document.getElementById("nextMessageButton");
 
     const mouth = document.getElementById("mascot-mouth");
     const leftBrow = document.getElementById("left-brow");
     const rightBrow = document.getElementById("right-brow");
 
+    const nextButton = document.getElementById("nextMessageButton");
+    const danceButton = document.getElementById("danceButton");
 
-    // CHECK THAT OUR ELEMENTS EXIST
 
-    if (!mascot || !speechBubble || !nextButton ||
-        !mouth || !leftBrow || !rightBrow) {
+    /* =====================================
+       CHECK REQUIRED ELEMENTS
+    ===================================== */
 
-        console.error("Rachel's assistant could not find all its HTML elements.");
+    if (!mascot || !speechBubble || !mouth ||
+        !leftBrow || !rightBrow) {
+
+        console.error(
+            "Rachel's character elements could not be found. Check index.html."
+        );
+
         return;
-
     }
 
 
     /* =====================================
-       RACHEL'S EXPRESSIONS
+       2. RACHEL'S FACIAL EXPRESSIONS
     ===================================== */
 
     const expressions = {
@@ -71,8 +79,14 @@ document.addEventListener("DOMContentLoaded", function () {
     };
 
 
+    // Remember the current mouth shape
+
+    let currentMouthPath = mouth.getAttribute("d");
+    let currentMouthFill = mouth.getAttribute("fill") || "none";
+
+
     /* =====================================
-       CHANGE FACIAL EXPRESSIONS
+       3. CHANGE RACHEL'S EXPRESSION
     ===================================== */
 
     function setExpression(name) {
@@ -81,8 +95,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (!face) return;
 
-        mouth.setAttribute("d", face.mouth);
-        mouth.setAttribute("fill", face.fill);
+        currentMouthPath = face.mouth;
+        currentMouthFill = face.fill;
+
+        mouth.setAttribute("d", currentMouthPath);
+        mouth.setAttribute("fill", currentMouthFill);
 
         leftBrow.setAttribute("d", face.left);
         rightBrow.setAttribute("d", face.right);
@@ -91,7 +108,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =====================================
-       RACHEL'S CONVERSATION
+       4. RACHEL'S CONVERSATION
     ===================================== */
 
     const messages = [
@@ -154,6 +171,21 @@ document.addEventListener("DOMContentLoaded", function () {
         {
             text: "Let's make something lovely together.",
             face: "happy"
+        },
+
+        {
+            text: "There's always room for another creative adventure!",
+            face: "happy"
+        },
+
+        {
+            text: "Psst! Have you discovered Root Nest yet?",
+            face: "curious"
+        },
+
+        {
+            text: "Life is a collection of little beginnings.",
+            face: "thinking"
         }
 
     ];
@@ -163,33 +195,52 @@ document.addEventListener("DOMContentLoaded", function () {
 
     let mouthInterval = null;
     let mouthTimeout = null;
+    let danceTimeout = null;
 
 
     /* =====================================
-       MAKE RACHEL'S MOUTH MOVE
+       5. STOP THE MOUTH ANIMATION
     ===================================== */
 
-    function animateMouth() {
+    function stopMouthAnimation() {
 
-        // Stop previous mouth movement
         window.clearInterval(mouthInterval);
         window.clearTimeout(mouthTimeout);
 
-        // Remember her current mouth shape
-        const closedMouth = mouth.getAttribute("d");
-        const closedFill = mouth.getAttribute("fill");
+        mouthInterval = null;
+        mouthTimeout = null;
 
-        let isOpen = false;
+        mascot.classList.remove("is-speaking");
+
+        mouth.setAttribute("d", currentMouthPath);
+        mouth.setAttribute("fill", currentMouthFill);
+
+    }
+
+
+    /* =====================================
+       6. MAKE RACHEL'S MOUTH MOVE
+    ===================================== */
+
+    function animateMouth(duration = 1800) {
+
+        // Stop an earlier mouth animation
+
+        stopMouthAnimation();
+
+        let mouthOpen = false;
 
         // Tell CSS Rachel is speaking
+
         mascot.classList.add("is-speaking");
 
-        // Open and close her mouth
+        // Open and close the mouth
+
         mouthInterval = window.setInterval(function () {
 
-            isOpen = !isOpen;
+            mouthOpen = !mouthOpen;
 
-            if (isOpen) {
+            if (mouthOpen) {
 
                 mouth.setAttribute(
                     "d",
@@ -200,75 +251,187 @@ document.addEventListener("DOMContentLoaded", function () {
 
             } else {
 
-                mouth.setAttribute("d", closedMouth);
-                mouth.setAttribute("fill", closedFill || "none");
+                mouth.setAttribute("d", currentMouthPath);
+                mouth.setAttribute("fill", currentMouthFill);
 
             }
 
         }, 140);
 
 
-        // Stop the mouth after speaking
+        // Stop talking after the chosen duration
+
         mouthTimeout = window.setTimeout(function () {
 
-            window.clearInterval(mouthInterval);
+            stopMouthAnimation();
 
-            mascot.classList.remove("is-speaking");
-
-            mouth.setAttribute("d", closedMouth);
-            mouth.setAttribute("fill", closedFill || "none");
-
-        }, 1800);
+        }, duration);
 
     }
 
 
     /* =====================================
-       MAKE RACHEL SPEAK
+       7. DISPLAY A MESSAGE
+    ===================================== */
+
+    function displayMessage(text, faceName) {
+
+        speechBubble.textContent = text;
+
+        setExpression(faceName);
+
+        animateMouth(1800);
+
+    }
+
+
+    /* =====================================
+       8. SHOW THE NEXT MESSAGE
     ===================================== */
 
     function speakNextMessage() {
 
         const message = messages[messageIndex];
 
-        // Put her words in the speech bubble
-        speechBubble.textContent = message.text;
+        displayMessage(message.text, message.face);
 
-        // Change her facial expression
-        setExpression(message.face);
+        // Move to the next message
 
-        // Animate her mouth
-        animateMouth();
-
-        // Prepare the next message
         messageIndex = (messageIndex + 1) % messages.length;
 
     }
 
 
     /* =====================================
-       START RACHEL'S CONVERSATION
+       9. STOP RACHEL'S DANCE
     ===================================== */
 
-    // Display her first message
+    function stopDance() {
+
+        window.clearTimeout(danceTimeout);
+
+        mascot.classList.remove("is-dancing");
+
+        if (danceButton) {
+
+            danceButton.textContent = "Let's dance! 💃";
+
+        }
+
+    }
+
+
+    /* =====================================
+       10. START RACHEL'S DANCE
+    ===================================== */
+
+    function startDance() {
+
+        // Restart the dance timer
+
+        stopDance();
+
+        // Stop normal speaking before dancing
+
+        stopMouthAnimation();
+
+        // Restart the CSS dance animation
+
+        void mascot.offsetWidth;
+
+        mascot.classList.add("is-dancing");
+
+        // Give Rachel a happy expression and message
+
+        displayMessage(
+            "Okayyy! A little dance break! 💃",
+            "happy"
+        );
+
+        // Change the button label
+
+        danceButton.textContent = "Look at me go! 💃";
+
+        // End the dance after 3.2 seconds
+
+        danceTimeout = window.setTimeout(function () {
+
+            mascot.classList.remove("is-dancing");
+
+            danceButton.textContent = "Let's dance! 💃";
+
+            displayMessage(
+                "That was fun! What's next?",
+                "smile"
+            );
+
+        }, 3200);
+
+    }
+
+
+    /* =====================================
+       11. START RACHEL'S CONVERSATION
+    ===================================== */
+
+    // Show her first greeting
+
     speakNextMessage();
 
-    // Automatically change messages every 5 seconds
+
+    // Automatically change messages every five seconds
+
     window.setInterval(function () {
 
-        speakNextMessage();
+        // Don't interrupt her dance
+
+        if (!mascot.classList.contains("is-dancing")) {
+
+            speakNextMessage();
+
+        }
 
     }, 5000);
 
 
-    // Make the button respond to visitors
-    nextButton.addEventListener("click", function () {
+    /* =====================================
+       12. CONNECT THE SPEECH BUTTON
+    ===================================== */
 
-        speakNextMessage();
+    if (nextButton) {
 
-    });
+        nextButton.addEventListener("click", function () {
+
+            // End a dance if the visitor requests another message
+
+            stopDance();
+
+            speakNextMessage();
+
+        });
+
+    }
 
 
-    console.log("Rachel's assistant is ready!");
+    /* =====================================
+       13. CONNECT THE DANCE BUTTON
+    ===================================== */
+
+    if (danceButton) {
+
+        danceButton.addEventListener("click", function () {
+
+            startDance();
+
+        });
+
+    }
+
+
+    /* =====================================
+       14. CONFIRM THE ASSISTANT IS READY
+    ===================================== */
+
+    console.log("Rachel's personality assistant is ready!");
 
 });
