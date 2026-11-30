@@ -1,0 +1,15 @@
+/* RACHEL'S WEBSITE COLOUR THEME */
+:root{
+  --cream:#F8F3EA;
+  --brown:#352820;
+  --terracotta:#B9785C
+  --beige:#D9C5AE;
+  --olive:#78806A;
+  --white:FFFFFF;
+}
+/* MAIN WEBSITE */
+body {
+    background-color: var(--cream);
+    color: var(--brown);
+    font-family: Arial, sans-serif;
+}
