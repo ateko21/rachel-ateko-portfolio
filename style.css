@@ -1,4 +1,3 @@
-
 /* =========================================
    1. RACHEL'S WEBSITE COLOUR THEME
 ========================================= */
@@ -11,7 +10,6 @@
     --olive: #78806A;
     --white: #FFFFFF;
 }
-
 
 /* =========================================
    2. MAIN WEBSITE
@@ -54,9 +52,8 @@ h1 {
     color: #76675B;
 }
 
-
 /* =========================================
-   3. MASCOT CONTAINER
+   3. MASCOT CONTAINER AND SVG
 ========================================= */
 
 .mascot-container {
@@ -78,10 +75,13 @@ h1 {
     width: 100%;
     height: auto;
     overflow: visible;
-
     animation: gentle-bob 3s ease-in-out infinite;
 }
 
+@keyframes gentle-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
 
 /* =========================================
    4. SPEECH BUBBLE
@@ -90,24 +90,17 @@ h1 {
 .speech-bubble {
     position: absolute;
     z-index: 5;
-
     top: -55px;
     left: 50%;
     transform: translateX(-50%);
-
     width: max-content;
     max-width: min(300px, 85vw);
-
     padding: 14px 19px;
-
     background-color: var(--white);
     color: var(--brown);
-
     border: 1px solid #E9DDD0;
     border-radius: 20px;
-
     box-shadow: 0 5px 18px rgba(53, 40, 32, 0.08);
-
     font-size: 14px;
     line-height: 1.5;
     font-family: Arial, sans-serif;
@@ -116,189 +109,97 @@ h1 {
 .speech-bubble::after {
     content: "";
     position: absolute;
-
     bottom: -8px;
     left: 50%;
-
     width: 15px;
     height: 15px;
-
     background-color: var(--white);
-
     border-right: 1px solid #E9DDD0;
     border-bottom: 1px solid #E9DDD0;
-
     transform: translateX(-50%) rotate(45deg);
 }
 
-
 /* =========================================
-   5. GENTLE BODY MOVEMENT
+   5. WALKING-IN-PLACE ANIMATION
 ========================================= */
 
-@keyframes gentle-bob {
-
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-5px);
-    }
-
+#left-leg,
+#right-leg,
+#left-arm,
+#right-arm {
+    transform-box: fill-box;
 }
 
-
-/* =========================================
-   6. WALKING LEGS
-========================================= */
-
 #left-leg {
-    transform-box: fill-box;
     transform-origin: 50% 5%;
-
     animation: left-step 1.3s ease-in-out infinite;
 }
 
-@keyframes left-step {
-
-    0%, 100% {
-        transform: rotate(-9deg);
-    }
-
-    50% {
-        transform: rotate(9deg);
-    }
-
-}
-
 #right-leg {
-    transform-box: fill-box;
     transform-origin: 50% 5%;
-
     animation: right-step 1.3s ease-in-out infinite;
 }
 
-@keyframes right-step {
-
-    0%, 100% {
-        transform: rotate(9deg);
-    }
-
-    50% {
-        transform: rotate(-9deg);
-    }
-
+@keyframes left-step {
+    0%, 100% { transform: rotate(-9deg); }
+    50% { transform: rotate(9deg); }
 }
 
+@keyframes right-step {
+    0%, 100% { transform: rotate(9deg); }
+    50% { transform: rotate(-9deg); }
+}
 
 /* =========================================
-   7. LEFT ARM SWINGING
+   6. ARM MOVEMENT AND GREETING WAVE
 ========================================= */
 
 #left-arm {
-    transform-box: fill-box;
     transform-origin: 50% 10%;
-
     animation: left-swing 1.3s ease-in-out infinite;
 }
 
 @keyframes left-swing {
-
-    0%, 100% {
-        transform: rotate(6deg);
-    }
-
-    50% {
-        transform: rotate(-6deg);
-    }
-
+    0%, 100% { transform: rotate(6deg); }
+    50% { transform: rotate(-6deg); }
 }
 
-
-/* =========================================
-   8. RIGHT ARM GREETING WAVE
-========================================= */
-
 #right-arm {
-    transform-box: fill-box;
     transform-origin: 50% 5%;
-
     animation: rachel-wave 2.8s ease-in-out 1 both;
 }
 
 @keyframes rachel-wave {
-
-    0%, 10% {
-        transform: rotate(0deg);
-    }
-
-    20% {
-        transform: rotate(-105deg);
-    }
-
-    30% {
-        transform: rotate(-85deg);
-    }
-
-    40% {
-        transform: rotate(-115deg);
-    }
-
-    50% {
-        transform: rotate(-85deg);
-    }
-
-    60% {
-        transform: rotate(-115deg);
-    }
-
-    70% {
-        transform: rotate(-85deg);
-    }
-
-    80% {
-        transform: rotate(-115deg);
-    }
-
-    90% {
-        transform: rotate(-55deg);
-    }
-
-    100% {
-        transform: rotate(0deg);
-    }
-
+    0%, 10% { transform: rotate(0deg); }
+    20% { transform: rotate(-105deg); }
+    30% { transform: rotate(-85deg); }
+    40% { transform: rotate(-115deg); }
+    50% { transform: rotate(-85deg); }
+    60% { transform: rotate(-115deg); }
+    70% { transform: rotate(-85deg); }
+    80% { transform: rotate(-115deg); }
+    90% { transform: rotate(-55deg); }
+    100% { transform: rotate(0deg); }
 }
 
-
 /* =========================================
-   9. BLINKING EYES
+   7. BLINKING EYES
 ========================================= */
 
 #left-eye,
 #right-eye {
     transform-box: fill-box;
     transform-origin: center;
-
     animation: blinking 4s infinite;
 }
 
 @keyframes blinking {
-
-    0%, 45%, 49%, 100% {
-        transform: scaleY(1);
-    }
-
-    46%, 48% {
-        transform: scaleY(0.12);
-    }
-
+    0%, 45%, 49%, 100% { transform: scaleY(1); }
+    46%, 48% { transform: scaleY(0.12); }
 }
 
-
 /* =========================================
-   10. TALKING MOUTH
+   8. TALKING MOUTH
 ========================================= */
 
 #mascot-mouth {
@@ -311,20 +212,12 @@ h1 {
 }
 
 @keyframes talking {
-
-    from {
-        transform: scaleY(0.5);
-    }
-
-    to {
-        transform: scaleY(1.8);
-    }
-
+    from { transform: scaleY(0.5); }
+    to { transform: scaleY(1.8); }
 }
 
-
 /* =========================================
-   11. CHARACTER BUTTON CONTAINER
+   9. BUTTON LAYOUT AND SPEECH BUTTON
 ========================================= */
 
 .character-controls {
@@ -336,26 +229,20 @@ h1 {
     margin: 20px auto;
 }
 
-
-/* =========================================
-   12. SPEECH BUTTON
-========================================= */
-
-.next-message {
+.next-message,
+.dance-button {
     border: none;
     border-radius: 30px;
-
-    background-color: var(--brown);
-    color: var(--white);
-
     padding: 13px 23px;
-
     cursor: pointer;
-
     font-family: Arial, sans-serif;
     font-size: 13px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
 
-    transition: background-color 0.2s, transform 0.2s;
+.next-message {
+    background-color: var(--brown);
+    color: var(--white);
 }
 
 .next-message:hover {
@@ -363,30 +250,15 @@ h1 {
     transform: translateY(-2px);
 }
 
-
-/* =========================================
-   13. DANCE BUTTON
-========================================= */
-
 .dance-button {
-    border: 1px solid var(--terracotta);
-    border-radius: 30px;
-
     background-color: var(--terracotta);
     color: var(--white);
-
-    padding: 13px 23px;
-
-    cursor: pointer;
-
-    font-family: Arial, sans-serif;
-    font-size: 13px;
-
-    transition: background-color 0.2s, transform 0.2s;
+    border: 1px solid var(--terracotta);
 }
 
 .dance-button:hover {
     background-color: var(--brown);
+    border-color: var(--brown);
     transform: translateY(-3px);
 }
 
@@ -396,120 +268,63 @@ h1 {
     outline-offset: 4px;
 }
 
-
 /* =========================================
-   14. RACHEL'S DANCE MOVEMENTS
+   10. DANCE ANIMATION
 ========================================= */
 
-/* WHOLE BODY */
-
+/* During dancing, replace the gentle bob with a dance bounce. */
 .mascot.is-dancing .mascot-art {
     animation: dance-bounce 0.65s ease-in-out infinite;
 }
 
 @keyframes dance-bounce {
-
-    0%, 100% {
-        transform: translateY(0) rotate(-2deg);
-    }
-
-    25% {
-        transform: translateY(-10px) rotate(3deg);
-    }
-
-    50% {
-        transform: translateY(0) rotate(-3deg);
-    }
-
-    75% {
-        transform: translateY(-7px) rotate(3deg);
-    }
-
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    25% { transform: translateY(-10px) rotate(3deg); }
+    50% { transform: translateY(0) rotate(-3deg); }
+    75% { transform: translateY(-7px) rotate(3deg); }
 }
-
-
-/* LEFT LEG */
 
 .mascot.is-dancing #left-leg {
     animation: dance-left-leg 0.65s ease-in-out infinite;
 }
 
 @keyframes dance-left-leg {
-
-    0%, 100% {
-        transform: rotate(-12deg);
-    }
-
-    50% {
-        transform: rotate(12deg);
-    }
-
+    0%, 100% { transform: rotate(-12deg); }
+    50% { transform: rotate(12deg); }
 }
-
-
-/* RIGHT LEG */
 
 .mascot.is-dancing #right-leg {
     animation: dance-right-leg 0.65s ease-in-out infinite;
 }
 
 @keyframes dance-right-leg {
-
-    0%, 100% {
-        transform: rotate(12deg);
-    }
-
-    50% {
-        transform: rotate(-12deg);
-    }
-
+    0%, 100% { transform: rotate(12deg); }
+    50% { transform: rotate(-12deg); }
 }
-
-
-/* LEFT ARM */
 
 .mascot.is-dancing #left-arm {
     animation: dance-left-arm 0.65s ease-in-out infinite;
 }
 
 @keyframes dance-left-arm {
-
-    0%, 100% {
-        transform: rotate(-15deg);
-    }
-
-    50% {
-        transform: rotate(20deg);
-    }
-
+    0%, 100% { transform: rotate(-15deg); }
+    50% { transform: rotate(20deg); }
 }
-
-
-/* RIGHT ARM */
 
 .mascot.is-dancing #right-arm {
     animation: dance-right-arm 0.65s ease-in-out infinite;
 }
 
 @keyframes dance-right-arm {
-
-    0%, 100% {
-        transform: rotate(15deg);
-    }
-
-    50% {
-        transform: rotate(-20deg);
-    }
-
+    0%, 100% { transform: rotate(15deg); }
+    50% { transform: rotate(-20deg); }
 }
 
-
 /* =========================================
-   15. ACCESSIBILITY
+   11. ACCESSIBILITY
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-
     .mascot-art,
     #left-leg,
     #right-leg,
@@ -525,5 +340,4 @@ h1 {
     .mascot.is-dancing #right-arm {
         animation: none !important;
     }
-
 }
