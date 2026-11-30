@@ -1,21 +1,32 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-  // 1. Find the character and her controls on the page
+  // =====================================
+  // 1. CONNECT TO RACHEL'S HTML ELEMENTS
+  // =====================================
+
   const mascot = document.getElementById("mainMascot");
   const speechBubble = document.getElementById("speechBubble");
   const mouth = document.getElementById("mascot-mouth");
   const nextMessageButton = document.getElementById("nextMessageButton");
   const danceButton = document.getElementById("danceButton");
 
-  // Stop if an important element is missing
+  // Check that all required elements exist
   if (!mascot || !speechBubble || !mouth ||
       !nextMessageButton || !danceButton) {
-    console.error("Rachel's character is missing an HTML element.");
+
+    console.error(
+      "Rachel's character could not load. Please check the HTML element IDs."
+    );
+
     return;
   }
 
-  // 2. Things Rachel can say
+
+  // =====================================
+  // 2. RACHEL'S CONVERSATION
+  // =====================================
+
   const messages = [
     "Hello there! Welcome to my little corner of the internet. ✨",
     "I'm Rachel Ateko. It's lovely to meet you!",
@@ -27,60 +38,120 @@ document.addEventListener("DOMContentLoaded", function () {
   ];
 
   let messageIndex = 0;
-  let mouthTimer = null;
-  let danceTimer = null;
+
+
+  // =====================================
+  // 3. ANIMATION TIMERS
+  // =====================================
+
+  let mouthInterval = null;
+  let mouthTimeout = null;
+  let danceTimeout = null;
   let isDancing = false;
 
-  // 3. Make Rachel speak
-  function animateMouth(duration = 1200) {
-    clearInterval(mouthTimer);
 
-    const originalMouth = mouth.getAttribute("d");
+  // =====================================
+  // 4. STOP ANY EXISTING MOUTH MOVEMENT
+  // =====================================
 
-    const openMouth =
-      "M 128 184 Q 150 210 172 184 Q 150 224 128 184";
+  function stopMouthAnimation() {
 
-    let isOpen = false;
+    if (mouthInterval !== null) {
+      clearInterval(mouthInterval);
+      mouthInterval = null;
+    }
+
+    if (mouthTimeout !== null) {
+      clearTimeout(mouthTimeout);
+      mouthTimeout = null;
+    }
+
+    // Restore the original mouth positioning
+    mouth.style.transform = "";
+
+    // Remove the speaking effect
+    mascot.classList.remove("is-speaking");
+  }
+
+
+  // =====================================
+  // 5. MAKE RACHEL'S MOUTH MOVE
+  // =====================================
+
+  function animateMouth(duration = 1400) {
+
+    // Prevent overlapping animations
+    stopMouthAnimation();
 
     mascot.classList.add("is-speaking");
 
-    mouthTimer = setInterval(function () {
-      isOpen = !isOpen;
+    let mouthIsOpen = false;
 
-      mouth.setAttribute(
-        "d",
-        isOpen ? openMouth : originalMouth
-      );
-    }, 160);
+    // Start with the original position
+    mouth.style.transform = "scaleY(1)";
 
-    setTimeout(function () {
-      clearInterval(mouthTimer);
-      mouth.setAttribute("d", originalMouth);
-      mascot.classList.remove("is-speaking");
+    // Gently open and close the existing mouth
+    mouthInterval = setInterval(function () {
+
+      mouthIsOpen = !mouthIsOpen;
+
+      if (mouthIsOpen) {
+        mouth.style.transform = "scaleY(1.18)";
+      } else {
+        mouth.style.transform = "scaleY(1)";
+      }
+
+    }, 180);
+
+
+    // Stop moving after the message
+    mouthTimeout = setTimeout(function () {
+
+      stopMouthAnimation();
+
     }, duration);
   }
 
-  // 4. Display a message in Rachel's speech bubble
+
+  // =====================================
+  // 6. DISPLAY A MESSAGE
+  // =====================================
+
   function showMessage(message) {
+
     speechBubble.textContent = message;
+
     animateMouth(1600);
   }
 
-  // 5. Move to the next message when clicked
+
+  // =====================================
+  // 7. MOVE TO THE NEXT MESSAGE
+  // =====================================
+
   function nextMessage() {
+
     messageIndex = (messageIndex + 1) % messages.length;
+
     showMessage(messages[messageIndex]);
   }
 
   nextMessageButton.addEventListener("click", function () {
+
     if (!isDancing) {
       nextMessage();
     }
+
   });
 
-  // 6. Make Rachel dance!
+
+  // =====================================
+  // 8. MAKE RACHEL DANCE
+  // =====================================
+
   danceButton.addEventListener("click", function () {
 
+    // Prevent repeated clicks during the dance
     if (isDancing) {
       return;
     }
@@ -88,28 +159,48 @@ document.addEventListener("DOMContentLoaded", function () {
     isDancing = true;
 
     mascot.classList.add("is-dancing");
+
     danceButton.textContent = "You're making me blush! 💕";
 
     showMessage("Okayyy! Let's have a little dance break! 💃");
 
-    danceTimer = setTimeout(function () {
+
+    // Finish the dance after 3.5 seconds
+    danceTimeout = setTimeout(function () {
+
       mascot.classList.remove("is-dancing");
+
       danceButton.textContent = "Let's dance! 💃";
+
       isDancing = false;
 
       showMessage("That was fun! Now, where were we? ✨");
 
+      danceTimeout = null;
+
     }, 3500);
+
   });
 
-  // 7. Let Rachel greet visitors when the page opens
+
+  // =====================================
+  // 9. FIRST GREETING
+  // =====================================
+
   showMessage(messages[0]);
 
-  // 8. Give Rachel a new conversation every few seconds
+
+  // =====================================
+  // 10. AUTOMATIC CONVERSATION
+  // =====================================
+
   setInterval(function () {
+
     if (!isDancing) {
       nextMessage();
     }
+
   }, 7000);
+
 
 });
