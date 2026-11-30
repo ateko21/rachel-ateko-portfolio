@@ -1,450 +1,466 @@
 
-/* =====================================
-   1. WEBSITE COLOURS AND BASIC SETTINGS
-===================================== */
+/* =========================================
+   1. RACHEL'S WEBSITE COLOUR THEME
+========================================= */
 
 :root {
-  --cream: #FFF9F4;
-  --soft-pink: #F5D9D8;
-  --blush: #EBC2C0;
-  --terracotta: #B9785C;
-  --brown: #654B43;
-  --dark-brown: #3F302B;
-  --white: #FFFFFF;
+    --cream: #F8F3EA;
+    --brown: #352820;
+    --terracotta: #B9785C;
+    --beige: #D9C5AE;
+    --olive: #78806A;
+    --white: #FFFFFF;
 }
 
+/* =========================================
+   2. BASIC PAGE STYLES
+========================================= */
+
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+    box-sizing: border-box;
 }
 
 html {
-  scroll-behavior: smooth;
+    scroll-behavior: smooth;
 }
 
 body {
-  font-family: Georgia, "Times New Roman", serif;
-  background: var(--cream);
-  color: var(--brown);
-  line-height: 1.7;
-  min-height: 100vh;
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--cream);
+    color: var(--brown);
+    font-family: Georgia, serif;
 }
-
-/* =====================================
-   2. MAIN WELCOME SECTION
-===================================== */
 
 .welcome-section {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 60px 20px 40px;
-  overflow: hidden;
-  position: relative;
-
-  background:
-    radial-gradient(circle at top left, #F5D9D8 0%, transparent 35%),
-    radial-gradient(circle at bottom right, #EBD5C5 0%, transparent 35%),
-    var(--cream);
-}
-
-.intro {
-  max-width: 680px;
-  margin: 18px auto 25px;
-  font-size: 1.08rem;
-  color: var(--brown);
-}
-
-h1 {
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
-  color: var(--dark-brown);
-  line-height: 1.15;
-  font-weight: normal;
+    min-height: 100vh;
+    padding: 65px 20px 35px;
+    text-align: center;
+    overflow: hidden;
 }
 
 .eyebrow {
-  text-transform: uppercase;
-  letter-spacing: 4px;
-  font-size: 0.75rem;
-  color: var(--terracotta);
-  font-family: Arial, sans-serif;
-  font-weight: bold;
+    color: var(--terracotta);
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: bold;
 }
 
-/* =====================================
-   3. SPEECH BUBBLE
-===================================== */
-
-.speech-bubble {
-  position: relative;
-  background: var(--white);
-  border: 1px solid #EAD4C9;
-  border-radius: 22px;
-  padding: 17px 24px;
-  max-width: 380px;
-  min-height: 65px;
-  margin: 20px auto 25px;
-  color: var(--brown);
-  font-size: 1rem;
-  box-shadow: 0 8px 25px rgba(101, 75, 67, 0.08);
-  animation: bubble-appear 0.6s ease;
+h1 {
+    margin: 15px 0;
+    font-size: clamp(30px, 6vw, 48px);
+    line-height: 1.2;
 }
 
-.speech-bubble::after {
-  content: "";
-  position: absolute;
-  bottom: -10px;
-  left: 50%;
-  transform: translateX(-50%) rotate(45deg);
-  width: 18px;
-  height: 18px;
-  background: var(--white);
-  border-right: 1px solid #EAD4C9;
-  border-bottom: 1px solid #EAD4C9;
+.intro {
+    max-width: 440px;
+    margin: 0 auto;
+    line-height: 1.7;
+    color: #76675B;
 }
 
-@keyframes bubble-appear {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* =====================================
-   4. CHARACTER POSITION AND SIZE
-===================================== */
+/* =========================================
+   3. MASCOT CONTAINER AND SVG
+========================================= */
 
 .mascot-container {
-  width: min(300px, 85vw);
-  margin: 5px auto 10px;
-  position: relative;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 85px auto 20px;
 }
 
 .mascot {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+    position: relative;
+    width: min(300px, 90vw);
+    height: auto;
 }
 
 .mascot-art {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-  animation: gentle-bob 3s ease-in-out infinite;
-  transform-origin: center bottom;
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    transform-origin: center bottom;
+    animation: gentle-bob 3s ease-in-out infinite;
 }
 
 @keyframes gentle-bob {
-  0%, 100% {
-    transform: translateY(0);
-  }
+    0%, 100% {
+        transform: translateY(0);
+    }
 
-  50% {
-    transform: translateY(-8px);
-  }
+    50% {
+        transform: translateY(-5px);
+    }
 }
 
-/* =====================================
-   5. EYES AND FACIAL EXPRESSIONS
-===================================== */
+/* =========================================
+   4. SPEECH BUBBLE
+========================================= */
 
-#left-eye,
-#right-eye {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: blink 4s infinite;
+.speech-bubble {
+    position: absolute;
+    z-index: 5;
+    top: -55px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: min(300px, 85vw);
+    padding: 14px 19px;
+    background-color: var(--white);
+    color: var(--brown);
+    border: 1px solid #E9DDD0;
+    border-radius: 20px;
+    box-shadow: 0 5px 18px rgba(53, 40, 32, 0.08);
+    font-size: 14px;
+    line-height: 1.5;
+    font-family: Arial, sans-serif;
 }
 
-@keyframes blink {
-  0%, 94%, 100% {
-    transform: scaleY(1);
-  }
-
-  96% {
-    transform: scaleY(0.1);
-  }
+.speech-bubble::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    width: 15px;
+    height: 15px;
+    background-color: var(--white);
+    border-right: 1px solid #E9DDD0;
+    border-bottom: 1px solid #E9DDD0;
+    transform: translateX(-50%) rotate(45deg);
 }
 
-/* =====================================
-   6. MOUTH MOVEMENT
-===================================== */
-
-/*
-   Keep the original SVG mouth shape.
-   Only make a very small vertical movement.
-*/
-
-#mascot-mouth {
-  transform-box: fill-box;
-  transform-origin: center center;
-  transition: transform 0.14s ease, fill 0.14s ease;
-}
-
-.mascot.is-speaking #mascot-mouth {
-  transform: scaleY(1.18);
-  fill: #A84F58;
-}
-
-/* =====================================
-   7. ARM MOVEMENTS
-===================================== */
-
-#right-arm {
-  transform-box: fill-box;
-  transform-origin: top center;
-  animation: rachel-wave 2.8s ease-in-out infinite;
-}
-
-#left-arm {
-  transform-box: fill-box;
-  transform-origin: top center;
-  animation: left-swing 1.3s ease-in-out infinite;
-}
-
-@keyframes rachel-wave {
-  0%, 100% {
-    transform: rotate(0deg);
-  }
-
-  25% {
-    transform: rotate(-12deg);
-  }
-
-  50% {
-    transform: rotate(8deg);
-  }
-
-  75% {
-    transform: rotate(-8deg);
-  }
-}
-
-@keyframes left-swing {
-  0%, 100% {
-    transform: rotate(-5deg);
-  }
-
-  50% {
-    transform: rotate(8deg);
-  }
-}
-
-/* =====================================
-   8. LEG MOVEMENTS
-===================================== */
+/* =========================================
+   5. WALKING-IN-PLACE LEG ANIMATION
+========================================= */
 
 #left-leg,
 #right-leg {
-  transform-box: fill-box;
-  transform-origin: top center;
+    transform-box: fill-box;
+    transform-origin: 50% 5%;
 }
 
 #left-leg {
-  animation: left-step 1.3s ease-in-out infinite;
+    animation: left-step 1.3s ease-in-out infinite;
 }
 
 #right-leg {
-  animation: right-step 1.3s ease-in-out infinite;
+    animation: right-step 1.3s ease-in-out infinite;
 }
 
 @keyframes left-step {
-  0%, 100% {
-    transform: rotate(5deg);
-  }
+    0%, 100% {
+        transform: rotate(-5deg);
+    }
 
-  50% {
-    transform: rotate(-7deg);
-  }
+    50% {
+        transform: rotate(5deg);
+    }
 }
 
 @keyframes right-step {
-  0%, 100% {
-    transform: rotate(-5deg);
-  }
+    0%, 100% {
+        transform: rotate(5deg);
+    }
 
-  50% {
-    transform: rotate(7deg);
-  }
+    50% {
+        transform: rotate(-5deg);
+    }
 }
 
-/* =====================================
-   9. DANCE ANIMATION
-===================================== */
+/* =========================================
+   6. ARM MOVEMENT AND GREETING WAVE
+========================================= */
 
-.mascot.is-dancing .mascot-art {
-  animation: dance-bounce 0.35s ease-in-out infinite alternate;
+#left-arm,
+#right-arm {
+    transform-box: fill-box;
 }
 
-.mascot.is-dancing #left-leg {
-  animation: dance-left-leg 0.35s ease-in-out infinite alternate;
+#left-arm {
+    transform-origin: 50% 10%;
+    animation: left-swing 1.3s ease-in-out infinite;
 }
 
-.mascot.is-dancing #right-leg {
-  animation: dance-right-leg 0.35s ease-in-out infinite alternate;
+@keyframes left-swing {
+    0%, 100% {
+        transform: rotate(4deg);
+    }
+
+    50% {
+        transform: rotate(-4deg);
+    }
 }
 
-.mascot.is-dancing #left-arm {
-  animation: dance-left-arm 0.35s ease-in-out infinite alternate;
+#right-arm {
+    transform-origin: 50% 5%;
+    animation: rachel-wave 2.8s ease-in-out 1 both;
 }
 
-.mascot.is-dancing #right-arm {
-  animation: dance-right-arm 0.35s ease-in-out infinite alternate;
+@keyframes rachel-wave {
+    0%, 10% {
+        transform: rotate(0deg);
+    }
+
+    20% {
+        transform: rotate(-35deg);
+    }
+
+    30% {
+        transform: rotate(-25deg);
+    }
+
+    40% {
+        transform: rotate(-40deg);
+    }
+
+    50% {
+        transform: rotate(-25deg);
+    }
+
+    60% {
+        transform: rotate(-40deg);
+    }
+
+    70% {
+        transform: rotate(-25deg);
+    }
+
+    80% {
+        transform: rotate(-35deg);
+    }
+
+    100% {
+        transform: rotate(0deg);
+    }
 }
 
-@keyframes dance-bounce {
-  from {
-    transform: translateY(0) rotate(-3deg);
-  }
+/* =========================================
+   7. BLINKING EYES
+========================================= */
 
-  to {
-    transform: translateY(-15px) rotate(3deg);
-  }
+#left-eye,
+#right-eye {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: blinking 4s infinite;
 }
 
-@keyframes dance-left-leg {
-  from {
-    transform: rotate(-20deg);
-  }
+@keyframes blinking {
+    0%, 45%, 49%, 100% {
+        transform: scaleY(1);
+    }
 
-  to {
-    transform: rotate(20deg);
-  }
+    46%, 48% {
+        transform: scaleY(0.12);
+    }
 }
 
-@keyframes dance-right-leg {
-  from {
-    transform: rotate(20deg);
-  }
+/* =========================================
+   8. MOUTH: PRESERVE ITS ORIGINAL POSITION
 
-  to {
-    transform: rotate(-20deg);
-  }
+   IMPORTANT:
+   No scaling, rotation, translation or CSS
+   animation on the mouth. JavaScript changes
+   only the drawing path in the same position.
+========================================= */
+
+#mascot-mouth {
+    transform: none !important;
+    animation: none !important;
+    transform-origin: initial !important;
 }
 
-@keyframes dance-left-arm {
-  from {
-    transform: rotate(-35deg);
-  }
-
-  to {
-    transform: rotate(35deg);
-  }
+.mascot.is-speaking #mascot-mouth {
+    transform: none !important;
+    animation: none !important;
 }
 
-@keyframes dance-right-arm {
-  from {
-    transform: rotate(35deg);
-  }
-
-  to {
-    transform: rotate(-35deg);
-  }
-}
-
-/* =====================================
-   10. CHARACTER BUTTONS
-===================================== */
+/* =========================================
+   9. BUTTONS
+========================================= */
 
 .character-controls {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
-  margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px auto;
 }
 
 .next-message,
 .dance-button {
-  border: none;
-  border-radius: 30px;
-  padding: 13px 24px;
-  font-size: 0.95rem;
-  font-family: Arial, sans-serif;
-  cursor: pointer;
-  transition: all 0.25s ease;
+    border: none;
+    border-radius: 30px;
+    padding: 13px 23px;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .next-message {
-  background: var(--white);
-  color: var(--brown);
-  border: 1px solid #D9B8A9;
+    background-color: var(--brown);
+    color: var(--white);
+}
+
+.next-message:hover {
+    background-color: var(--terracotta);
+    transform: translateY(-2px);
 }
 
 .dance-button {
-  background: var(--terracotta);
-  color: var(--white);
-}
-
-.next-message:hover,
-.dance-button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 7px 18px rgba(101, 75, 67, 0.15);
+    background-color: var(--terracotta);
+    color: var(--white);
+    border: 1px solid var(--terracotta);
 }
 
 .dance-button:hover {
-  background: var(--brown);
+    background-color: var(--brown);
+    border-color: var(--brown);
+    transform: translateY(-3px);
 }
 
 .next-message:focus-visible,
 .dance-button:focus-visible {
-  outline: 3px solid var(--blush);
-  outline-offset: 4px;
+    outline: 3px solid var(--olive);
+    outline-offset: 4px;
 }
 
-/* =====================================
-   11. MOBILE RESPONSIVENESS
-===================================== */
+/* =========================================
+   10. DANCE ANIMATION
+========================================= */
+
+.mascot.is-dancing .mascot-art {
+    animation: dance-bounce 0.65s ease-in-out infinite;
+}
+
+@keyframes dance-bounce {
+    0%, 100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+
+    25% {
+        transform: translateY(-10px) rotate(3deg);
+    }
+
+    50% {
+        transform: translateY(0) rotate(-3deg);
+    }
+
+    75% {
+        transform: translateY(-7px) rotate(3deg);
+    }
+}
+
+.mascot.is-dancing #left-leg {
+    animation: dance-left-leg 0.65s ease-in-out infinite;
+}
+
+@keyframes dance-left-leg {
+    0%, 100% {
+        transform: rotate(-12deg);
+    }
+
+    50% {
+        transform: rotate(12deg);
+    }
+}
+
+.mascot.is-dancing #right-leg {
+    animation: dance-right-leg 0.65s ease-in-out infinite;
+}
+
+@keyframes dance-right-leg {
+    0%, 100% {
+        transform: rotate(12deg);
+    }
+
+    50% {
+        transform: rotate(-12deg);
+    }
+}
+
+.mascot.is-dancing #left-arm {
+    animation: dance-left-arm 0.65s ease-in-out infinite;
+}
+
+@keyframes dance-left-arm {
+    0%, 100% {
+        transform: rotate(-15deg);
+    }
+
+    50% {
+        transform: rotate(20deg);
+    }
+}
+
+.mascot.is-dancing #right-arm {
+    animation: dance-right-arm 0.65s ease-in-out infinite;
+}
+
+@keyframes dance-right-arm {
+    0%, 100% {
+        transform: rotate(15deg);
+    }
+
+    50% {
+        transform: rotate(-20deg);
+    }
+}
+
+/* =========================================
+   11. PHONE SCREEN ADJUSTMENTS
+========================================= */
 
 @media (max-width: 600px) {
-  .welcome-section {
-    padding: 45px 18px;
-  }
+    .welcome-section {
+        padding: 45px 18px 30px;
+    }
 
-  .intro {
-    font-size: 0.98rem;
-  }
+    .intro {
+        max-width: 340px;
+        font-size: 15px;
+    }
 
-  .speech-bubble {
-    font-size: 0.92rem;
-    max-width: 310px;
-  }
+    .mascot-container {
+        margin-top: 75px;
+    }
 
-  .mascot-container {
-    width: min(260px, 82vw);
-  }
+    .mascot {
+        width: min(280px, 88vw);
+    }
 
-  .character-controls {
-    flex-direction: column;
-    width: 100%;
-  }
+    .speech-bubble {
+        max-width: min(280px, 85vw);
+        font-size: 13px;
+    }
 
-  .next-message,
-  .dance-button {
-    width: min(260px, 100%);
-  }
+    .character-controls {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .next-message,
+    .dance-button {
+        width: min(260px, 100%);
+    }
 }
 
-/* =====================================
+/* =========================================
    12. ACCESSIBILITY
-===================================== */
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-  }
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
 }
