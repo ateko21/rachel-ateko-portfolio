@@ -2,7 +2,7 @@
 document.addEventListener("DOMContentLoaded", function () {
 
     // =====================================
-    // 1. CONNECT TO RACHEL'S LITTLE WORLD
+    // 1. CONNECT TO THE PAGE ELEMENTS
     // =====================================
 
     const assistant = document.getElementById("assistantCharacter");
@@ -16,44 +16,44 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
-    // 2. HER PERSONALITY AND CONVERSATION
+    // 2. RACHEL'S LITTLE TOUR
     // =====================================
 
     const messages = [
 
-        "Hiiii! Welcome to Rachel's little corner of the internet! I'm your guide today. ✨",
+        "Hiiii! I'm Rachel's little guide! ✨ Come along and let me introduce you to her creative world. I have so much to show you!",
 
-        "First stop: Root Nest! 🌿 This is Rachel's little creative space, where thoughts, ideas and inspiration get room to grow.",
+        "Let's start with Root Nest! 🌿 It's Rachel's little creative space, where thoughts, ideas and inspiration have room to grow.",
 
-        "So, why did she create it? Well, Rachel wanted a little corner to explore ideas, express herself and share the things that inspire her.",
+        "Why did she create it? Rachel wanted a corner of the internet where she could express herself, explore ideas and share the things that inspire her.",
 
-        "Here's a fun little fact! Rachel enjoys trying new things in the creative space. She's curious about different ideas, projects and ways of expressing herself. 🎨",
+        "Here's a little fact about Rachel! She loves trying new things in the creative space. From exploring fresh ideas to experimenting with different forms of expression, she's always curious about what's possible. 🎨",
 
-        "And honestly, that's what Root Nest is all about: making room for creativity, curiosity and a little experimentation!",
+        "For Rachel, creativity isn't about having everything figured out. It's about being curious, experimenting, learning and enjoying the process!",
 
-        "Now, shall we talk about the graduation invitation? Because this one is special! 🎓",
+        "Now, onto something special! Have you seen the Graduation Invitation? 🎓",
 
-        "Rachel created that invitation to celebrate an important milestone: completing her Bachelor of Commerce journey. Quite an achievement, if you ask me! 💛",
+        "Rachel created it to celebrate completing her Bachelor of Commerce journey. It's a little invitation to share a milestone that means so much.",
 
-        "It's a little glimpse into a special celebration and a chapter worth remembering.",
+        "A chapter worth celebrating, with a lifetime of possibilities ahead. And that deserves a little celebration, don't you think? 💛",
 
-        "Between creative experiments and memorable milestones, there's always something new to discover around here!",
+        "So, between creative projects, new experiences and special milestones, there's always something happening in Rachel's world!",
 
-        "Well, that's a little introduction to Rachel's world. Go on, explore the cards! Don't be shy. 😉",
+        "Go ahead and explore Root Nest and the graduation invitation. I promise there's something lovely waiting for you! 😉",
 
-        "Oh, and if you get lost, you can always head back to the homepage. I'll be right here!"
+        "And remember, you can always return to the homepage whenever you want. I'll be here!"
     ];
 
 
     // =====================================
-    // 3. KEEP TRACK OF THE CONVERSATION
+    // 3. CONVERSATION TRACKER
     // =====================================
 
     let messageIndex = 0;
 
 
     // =====================================
-    // 4. MAKE HER SPEECH BUBBLE COME ALIVE
+    // 4. DISPLAY A MESSAGE
     // =====================================
 
     function showMessage(message) {
@@ -70,10 +70,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
-    // 5. GIVE HER A LITTLE PERSONALITY
+    // 5. GIVE THE ASSISTANT SOME MOVEMENT
     // =====================================
 
     function makeAssistantMove() {
+
+        if (typeof assistant.animate !== "function") {
+            return;
+        }
 
         assistant.animate(
             [
@@ -81,19 +85,19 @@ document.addEventListener("DOMContentLoaded", function () {
                     transform: "translateY(0) rotate(0deg) scale(1)"
                 },
                 {
-                    transform: "translateY(-28px) rotate(-5deg) scale(1.06)",
+                    transform: "translateY(-25px) rotate(-4deg) scale(1.05)",
                     offset: 0.35
                 },
                 {
-                    transform: "translateY(-12px) rotate(5deg) scale(1.03)",
-                    offset: 0.65
+                    transform: "translateY(-10px) rotate(4deg) scale(1.03)",
+                    offset: 0.7
                 },
                 {
                     transform: "translateY(0) rotate(0deg) scale(1)"
                 }
             ],
             {
-                duration: 850,
+                duration: 800,
                 easing: "ease-in-out"
             }
         );
@@ -102,7 +106,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
-    // 6. MOVE TO THE NEXT CONVERSATION
+    // 6. MOVE TO THE NEXT MESSAGE
     // =====================================
 
     function nextMessage() {
@@ -117,7 +121,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
-    // 7. CONNECT HER BUTTON
+    // 7. CONNECT THE BUTTON
     // =====================================
 
     assistantButton.addEventListener("click", function () {
@@ -128,7 +132,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
-    // 8. LET VISITORS TALK TO HER
+    // 8. MAKE THE CHARACTER INTERACTIVE
     // =====================================
 
     assistant.addEventListener("click", function () {
@@ -145,8 +149,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     assistant.setAttribute(
         "aria-label",
-        "Rachel's little assistant. Click to hear another message."
+        "Rachel's little guide. Click to hear another message."
     );
+
 
     assistant.addEventListener("keydown", function (event) {
 
@@ -162,16 +167,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
-    // 9. HER FIRST GREETING
+    // 9. SHOW THE FIRST INTRODUCTION
     // =====================================
 
-    showMessage(messages[0]);
+    // Keep the HTML greeting visible on first load.
+    // The first click will move to the next message.
+
+    messageIndex = 1;
 
 
     // =====================================
-    // 10. SHE'S READY!
+    // 10. READY!
     // =====================================
 
-    console.log("Rachel's lively little assistant is ready! 💕");
+    console.log("Rachel's little guide is ready! 💕");
 
 });
