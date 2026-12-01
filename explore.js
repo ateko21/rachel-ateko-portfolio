@@ -2,14 +2,12 @@
 document.addEventListener("DOMContentLoaded", function () {
 
     // =====================================
-    // 1. CONNECT TO THE PAGE ELEMENTS
+    // 1. CONNECT TO RACHEL'S LITTLE WORLD
     // =====================================
 
     const assistant = document.getElementById("assistantCharacter");
     const speech = document.getElementById("assistantSpeech");
     const assistantButton = document.getElementById("assistantButton");
-
-    // Check that the important elements exist
 
     if (!assistant || !speech || !assistantButton) {
         console.error("Rachel's assistant could not be loaded.");
@@ -18,27 +16,32 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
-    // 2. THINGS RACHEL'S ASSISTANT CAN SAY
+    // 2. HER PERSONALITY AND CONVERSATION
     // =====================================
 
     const messages = [
 
-        "Welcome! I'm so happy you're here! ✨",
+        "Hiiii! Welcome to Rachel's little corner of the internet! I'm your guide today. ✨",
 
-        "Have you visited Root Nest yet? It's a lovely little creative space!",
+        "First stop: Root Nest! 🌿 This is Rachel's little creative space, where thoughts, ideas and inspiration get room to grow.",
 
-        "Root Nest is where ideas, inspiration and creativity come together. 🌿",
+        "So, why did she create it? Well, Rachel wanted a little corner to explore ideas, express herself and share the things that inspire her.",
 
-        "Oh, and there's a special graduation invitation waiting for you!",
+        "Here's a fun little fact! Rachel enjoys trying new things in the creative space. She's curious about different ideas, projects and ways of expressing herself. 🎨",
 
-        "That invitation celebrates a very special milestone. 🎓",
+        "And honestly, that's what Root Nest is all about: making room for creativity, curiosity and a little experimentation!",
 
-        "Go on, explore both destinations. I promise they're worth a visit!",
+        "Now, shall we talk about the graduation invitation? Because this one is special! 🎓",
 
-        "I hope you find something lovely along the way. 💕",
+        "Rachel created that invitation to celebrate an important milestone: completing her Bachelor of Commerce journey. Quite an achievement, if you ask me! 💛",
 
-        "Remember, you can always head back to the homepage!"
+        "It's a little glimpse into a special celebration and a chapter worth remembering.",
 
+        "Between creative experiments and memorable milestones, there's always something new to discover around here!",
+
+        "Well, that's a little introduction to Rachel's world. Go on, explore the cards! Don't be shy. 😉",
+
+        "Oh, and if you get lost, you can always head back to the homepage. I'll be right here!"
     ];
 
 
@@ -50,14 +53,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
-    // 4. DISPLAY A MESSAGE
+    // 4. MAKE HER SPEECH BUBBLE COME ALIVE
     // =====================================
 
     function showMessage(message) {
 
         speech.textContent = message;
-
-        // Restart the speech bubble entrance animation
 
         speech.style.animation = "none";
 
@@ -69,30 +70,31 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
-    // 5. MAKE THE ASSISTANT POP AND BOUNCE
+    // 5. GIVE HER A LITTLE PERSONALITY
     // =====================================
 
     function makeAssistantMove() {
 
-        // Animate the whole character without changing
-        // the SVG illustration or its facial features.
-
         assistant.animate(
             [
                 {
-                    transform: "translateY(0) scale(1)"
+                    transform: "translateY(0) rotate(0deg) scale(1)"
                 },
                 {
-                    transform: "translateY(-24px) scale(1.06)",
-                    offset: 0.4
+                    transform: "translateY(-28px) rotate(-5deg) scale(1.06)",
+                    offset: 0.35
                 },
                 {
-                    transform: "translateY(0) scale(1)"
+                    transform: "translateY(-12px) rotate(5deg) scale(1.03)",
+                    offset: 0.65
+                },
+                {
+                    transform: "translateY(0) rotate(0deg) scale(1)"
                 }
             ],
             {
-                duration: 650,
-                easing: "ease-out"
+                duration: 850,
+                easing: "ease-in-out"
             }
         );
 
@@ -100,7 +102,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
-    // 6. SHOW THE NEXT MESSAGE
+    // 6. MOVE TO THE NEXT CONVERSATION
     // =====================================
 
     function nextMessage() {
@@ -115,7 +117,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
-    // 7. CONNECT THE BUTTON
+    // 7. CONNECT HER BUTTON
     // =====================================
 
     assistantButton.addEventListener("click", function () {
@@ -126,7 +128,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
-    // 8. LET VISITORS CLICK THE CHARACTER
+    // 8. LET VISITORS TALK TO HER
     // =====================================
 
     assistant.addEventListener("click", function () {
@@ -139,9 +141,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     assistant.setAttribute("tabindex", "0");
 
+    assistant.setAttribute("role", "button");
+
     assistant.setAttribute(
         "aria-label",
-        "Rachel's assistant. Click to hear another message."
+        "Rachel's little assistant. Click to hear another message."
     );
 
     assistant.addEventListener("keydown", function (event) {
@@ -158,16 +162,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
-    // 9. FIRST GREETING
+    // 9. HER FIRST GREETING
     // =====================================
 
     showMessage(messages[0]);
 
 
     // =====================================
-    // 10. READY!
+    // 10. SHE'S READY!
     // =====================================
 
-    console.log("Rachel's little assistant is ready!");
+    console.log("Rachel's lively little assistant is ready! 💕");
 
 });
