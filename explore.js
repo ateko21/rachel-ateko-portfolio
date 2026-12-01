@@ -21,27 +21,48 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const messages = [
 
+        // INTRODUCTION
+
         "Hiiii! I'm Rachel's little guide! ✨ Come along and let me introduce you to her creative world. I have so much to show you!",
+
+        "First things first, a little introduction! This is Rachel's corner of the internet, where creativity, curiosity and personal interests all come together.",
+
+
+        // ROOT NEST
 
         "Let's start with Root Nest! 🌿 It's Rachel's little creative space, where thoughts, ideas and inspiration have room to grow.",
 
-        "Why did she create it? Rachel wanted a corner of the internet where she could express herself, explore ideas and share the things that inspire her.",
+        "Why did she create it? Rachel wanted a corner of the internet where she could express herself, explore ideas and share things that inspire her.",
 
-        "Here's a little fact about Rachel! She loves trying new things in the creative space. From exploring fresh ideas to experimenting with different forms of expression, she's always curious about what's possible. 🎨",
+        "Think of it as a little home for creativity, personal expression and discovering new things. There's always room for another idea!",
+
+
+        // RACHEL'S CREATIVE INTERESTS
+
+        "Here's a fun fact about Rachel! She enjoys trying new things in the creative space. She's curious about different ideas, projects and ways of expressing herself. 🎨",
+
+        "Whether it's experimenting with a new creative activity or exploring an unfamiliar idea, she enjoys the process of learning and discovering what she can create.",
 
         "For Rachel, creativity isn't about having everything figured out. It's about being curious, experimenting, learning and enjoying the process!",
 
-        "Now, onto something special! Have you seen the Graduation Invitation? 🎓",
 
-        "Rachel created it to celebrate completing her Bachelor of Commerce journey. It's a little invitation to share a milestone that means so much.",
+        // GRADUATION INVITATION PROJECT
 
-        "A chapter worth celebrating, with a lifetime of possibilities ahead. And that deserves a little celebration, don't you think? 💛",
+        "Now, let me show you another little project! 🎓",
 
-        "So, between creative projects, new experiences and special milestones, there's always something happening in Rachel's world!",
+        "This graduation invitation is a design project Rachel created for someone else. It's a glimpse into her creative work and how she brings ideas to life.",
 
-        "Go ahead and explore Root Nest and the graduation invitation. I promise there's something lovely waiting for you! 😉",
+        "She enjoys exploring visual ideas and turning them into something thoughtful, personal and memorable. Every project is an opportunity to experiment and learn something new! ✨",
 
-        "And remember, you can always return to the homepage whenever you want. I'll be here!"
+
+        // CLOSING
+
+        "From creative experiments to thoughtful design projects, Rachel is always finding new ways to explore her imagination!",
+
+        "That's a little introduction to her world! Go ahead and explore Root Nest and the invitation project. I promise there's something lovely waiting for you! 😉",
+
+        "Thanks for stopping by! And remember, there's always room to try something new. See you around! 💕"
+
     ];
 
 
@@ -49,7 +70,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // 3. CONVERSATION TRACKER
     // =====================================
 
-    let messageIndex = 0;
+    let messageIndex = 1;
 
 
     // =====================================
@@ -167,17 +188,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
-    // 9. SHOW THE FIRST INTRODUCTION
-    // =====================================
-
-    // Keep the HTML greeting visible on first load.
-    // The first click will move to the next message.
-
-    messageIndex = 1;
-
-
-    // =====================================
-    // 10. READY!
+    // 9. READY!
     // =====================================
 
     console.log("Rachel's little guide is ready! 💕");
